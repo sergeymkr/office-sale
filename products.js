@@ -191,14 +191,14 @@ const PRODUCTS = [
     category: "Периферия",
     condition: "Новая, запечатана",
     images: [
-      "images/mx4-1.jpeg",
-      "images/mx4-2.jpeg",
-      "images/mx4-3.jpeg",
-      "images/mx4-4.jpeg",
-      "images/mx4-5.jpeg",
-      "images/mx4-6.jpeg",
-      "images/mx4-7.jpeg",
-      "images/mx4-8.jpeg"
+      "images/logi4-1.jpeg",
+      "images/logi4-2.jpeg",
+      "images/logi4-3.jpeg",
+      "images/logi4-4.jpeg",
+      "images/logi4-5.jpeg",
+      "images/logi4-6.jpeg",
+      "images/logi4-7.jpeg",
+      "images/logi4-8.jpeg"
     ],
     desc: "Эргономичная беспроводная мышь с тактильной отдачей (Haptics), 8K DPI, тихие клики, USB-C, ресивер Logi Bolt. Совместима с Windows и macOS.",
     sold: false,
