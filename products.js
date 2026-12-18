@@ -412,12 +412,12 @@ const PRODUCTS = [
     category: "Часы",
     condition: "Новые, в плёнке",
     images: [
-      "images/hamilton-1.jpg",
-      "images/hamilton-2.jpg",
-      "images/hamilton-3.jpg",
-      "images/hamilton-4.jpg",
-      "images/hamilton-5.jpg",
-      "images/hamilton-6.jpg"
+      "images/hamilton-1.jpeg",
+      "images/hamilton-2.jpeg",
+      "images/hamilton-3.jpeg",
+      "images/hamilton-4.jpeg",
+      "images/hamilton-5.jpeg",
+      "images/hamilton-6.jpeg"
     ],
     desc: "Collection: Jazzmaster. Crystal: Sapphire, Dial color: Blue, Case material: Stainless steel, Caliber: F05.111, Movement: Quartz, Case size: 34mm, Thickness: 8.1mm, Lug width: 18mm. Brand New Sealed with 2 Year International Warranty Card.",
     sold: false,
