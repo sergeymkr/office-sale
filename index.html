@@ -443,6 +443,49 @@
       .detail-title { font-size: 22px; }
       .detail-price { font-size: 24px; }
     }
+    /* Анимация заголовка */
+    #brandTitle {
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(
+        110deg,
+        var(--text) 0%,
+        var(--text) 42%,
+        var(--accent) 50%,
+        var(--text) 58%,
+        var(--text) 100%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 7s ease-in-out infinite;
+    }
+
+    @keyframes titleShimmer {
+      0%, 72% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
+    .brand.lang-anim #brandTitle,
+    .brand.lang-anim #brandSub {
+      animation: langSwap 0.22s ease;
+    }
+
+    @keyframes langSwap {
+      from { opacity: 0.25; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #brandTitle,
+      .brand.lang-anim #brandTitle,
+      .brand.lang-anim #brandSub {
+        animation: none;
+        color: var(--text);
+        background: none;
+      }
+    }
   </style>
 </head>
 <body>
