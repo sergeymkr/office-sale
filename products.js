@@ -277,9 +277,9 @@ const PRODUCTS = [
     category: "Периферия",
     condition: "Новая, запечатана",
     images: [
-      "images/kiabi-jacket-1.jpg",
-      "images/kiabi-jacket-2.jpg",
-      "images/kiabi-jacket-3.jpg"
+      "images/trackpad-1.jpg",
+      "images/trackpad-2.jpg",
+      "images/trackpad-3.jpg"
     ],
     desc: "Multi-Touch с Force Touch и USB-C для Mac, iPad и Apple Vision Pro.",
     sold: false,
