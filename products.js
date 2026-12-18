@@ -189,7 +189,7 @@ const PRODUCTS = [
     ],
     desc: "Прямой крой, воротник-стойка. Состав: верх, наполнитель и подкладка — 100% полиэстер.",
     sold: false
-  }
+  },
 {
     id: 19,
     title: "Fossil Grant 44mm Chronograph – Stainless Steel",
