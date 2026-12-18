@@ -5,26 +5,58 @@ const DEFAULT_LANG = "ru";
 
 const UI_I18N = {
   ru: {
+    pageTitle: "Распродажа офиса — Каталог",
     brandTitle: "Распродажа офиса",
     brandSub: "Ереван · Самовывоз / Проверка на месте",
     search: "Поиск по названию или описанию...",
+    minPrice: "Цена от",
+    maxPrice: "до",
+    sortDefault: "По умолчанию",
+    sortAsc: "Сначала дешевле",
+    sortDesc: "Сначала дороже",
+    catalogCrumb: "Каталог",
+    location: "📍 Ереван",
     all: "Все",
     sold: "Продано",
+    soldBtn: "Товар продан",
     descTitle: "Описание",
     share: "Поделиться:",
+    copied: "Скопировано",
     similar: "Похожие товары",
-    tgCta: (u) => `✈ Написать в Telegram (@${u})`
+    more: "Подробнее →",
+    empty: "Ничего не найдено",
+    noPhoto: "Нет фото",
+    expandTitle: "На весь экран",
+    copyTitle: "Скопировать ссылку",
+    tgCta: (u) => `✈ Написать в Telegram (@${u})`,
+    tgMsg: (title, price) => `Здравствуйте! Интересует товар: ${title} (${price})`
   },
   en: {
+    pageTitle: "Office Clearance — Catalog",
     brandTitle: "Office Clearance",
     brandSub: "Yerevan · Pickup / On-site check",
     search: "Search by title or description...",
+    minPrice: "Min price",
+    maxPrice: "Max price",
+    sortDefault: "Default",
+    sortAsc: "Price: low to high",
+    sortDesc: "Price: high to low",
+    catalogCrumb: "Catalog",
+    location: "📍 Yerevan",
     all: "All",
     sold: "Sold",
+    soldBtn: "Sold out",
     descTitle: "Description",
     share: "Share:",
+    copied: "Copied",
     similar: "Similar listings",
-    tgCta: (u) => `✈ Message on Telegram (@${u})`
+    more: "Details →",
+    empty: "Nothing found",
+    noPhoto: "No photo",
+    expandTitle: "Fullscreen",
+    copyTitle: "Copy link",
+    tgCta: (u) => `✈ Message on Telegram (@${u})`,
+    tgMsg: (title, price) => `Hi! I'm interested in: ${title} (${price})`
   }
 };
 
@@ -84,12 +116,9 @@ const PRODUCTS = [
     category: "Периферия",
     condition: "Новая, запечатана",
     images: [
-      "images/mxcombo-1.jpg",
-      "images/mxcombo-2.jpg",
-      "images/mxcombo-3.jpg",
-      "images/mxcombo-4.jpg",
-      "images/mxcombo-5.jpg",
-      "images/mxcombo-6.jpg"
+      "images/combo-1.jpg",
+      "images/combo-2.jpg",
+      "images/combo-3.jpg"
     ],
     desc: "В комплекте: мышь Logitech MX Master 3S, клавиатура MX Keys S (полноразмерная), подставка для рук и ресивер Logi Bolt.",
     sold: false,
@@ -108,7 +137,14 @@ const PRODUCTS = [
     price: 0,
     category: "Планшеты",
     condition: "Уточнить в ЛС",
-    image: "images/ipad-11-a16.jpg",
+    images: [
+      "images/ipad-1.jpg",
+      "images/ipad-2.jpg",
+      "images/ipad-3.jpg",
+      "images/ipad-4.jpg",
+      "images/ipad-5.jpg",
+      "images/ipad-6.jpg"
+    ],
     desc: "Планшет Apple iPad 11\" (A16, 128GB) в комплекте с магнитным чехлом Apple Folio Magnetic Case. Цену уточняйте в Telegram.",
     sold: false,
     i18n: {
@@ -377,7 +413,11 @@ const PRODUCTS = [
     condition: "Новые, в плёнке",
     images: [
       "images/hamilton-1.jpg",
-      "images/hamilton-2.jpg"
+      "images/hamilton-2.jpg",
+      "images/hamilton-3.jpg",
+      "images/hamilton-4.jpg",
+      "images/hamilton-5.jpg",
+      "images/hamilton-6.jpg"
     ],
     desc: "Collection: Jazzmaster. Crystal: Sapphire, Dial color: Blue, Case material: Stainless steel, Caliber: F05.111, Movement: Quartz, Case size: 34mm, Thickness: 8.1mm, Lug width: 18mm. Brand New Sealed with 2 Year International Warranty Card.",
     sold: false,
