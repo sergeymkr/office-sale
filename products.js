@@ -132,7 +132,14 @@ const PRODUCTS = [
     price: 49000,
     category: "Часы",
     condition: "Новые, в плёнке",
-    image: "images/watch-dw.jpg",
+    images: [
+      "images/daniel-1.jpg",
+      "images/daniel-2.jpg",
+      "images/daniel-3.jpg",
+      "images/daniel-4.jpg",
+      "images/daniel-5.jpg",
+      "images/daniel-6.jpg"
+    ],
     desc: "Мужские наручные часы Daniel Wellington, диаметр 40 мм.",
     sold: false
   },
