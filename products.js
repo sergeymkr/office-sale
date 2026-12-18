@@ -422,9 +422,9 @@ const PRODUCTS = [
     category: "Одежда",
     condition: "Новая",
     images: [
-      "images/kiabi-jacket-1.jpeg",
-      "images/kiabi-jacket-2.jpeg",
-      "images/kiabi-jacket-3.jpeg"
+      "images/kiabi-1.jpeg",
+      "images/kiabi-2.jpeg",
+      "images/kiabi-3.jpeg"
     ],
     desc: "Прямой крой, воротник-стойка. Состав: верх, наполнитель и подкладка — 100% полиэстер.",
     sold: false,
