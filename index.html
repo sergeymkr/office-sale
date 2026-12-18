@@ -197,4 +197,227 @@
       top: 12px;
       right: 12px;
       width: 34px;
-      height: 3
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.9);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+    .modal-content { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .tg-btn {
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .tg-btn:hover { background: var(--accent-hover); }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <h1>Распродажа офиса</h1>
+        <div class="subtitle">Ереван · Самовывоз / Проверка на месте</div>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Поиск по названию или описанию..." />
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="categories" id="categories"></div>
+      <div class="price-sort">
+        <input type="number" id="minPrice" placeholder="Цена от" />
+        <input type="number" id="maxPrice" placeholder="до" />
+        <select id="sortSelect">
+          <option value="default">По умолчанию</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- Окно подробностей товара -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <img id="modalImg" src="" alt="" />
+    <div class="modal-content">
+      <div class="price" id="modalPrice"></div>
+      <h2 id="modalTitle"></h2>
+      <div class="subtitle" id="modalMeta"></div>
+      <p id="modalDesc" style="white-space: pre-line; font-size: 14px;"></p>
+      <a class="tg-btn" id="modalTgBtn" target="_blank" rel="noopener">Написать в Telegram (@sales_yvn)</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== НАСТРОЙКИ =====
+  const TELEGRAM_USERNAME = "sales_yvn";
+  const CURRENCY = "AMD";
+
+  // ===== СПИСОК ТОВАРОВ (редактируйте здесь) =====
+  // Фото кладите в папку images/ рядом с index.html
+  // Если товар продан, поменяйте sold: false на sold: true
+  const PRODUCTS = [
+    {
+      id: 1,
+      title: "Монитор Samsung 34\" (пример)",
+      price: 110000,
+      category: "Мониторы",
+      condition: "Б/у, отличное",
+      image: "images/monitor.jpg",
+      desc: "Офисный широкоформатный монитор, без битых пикселей. В комплекте кабель питания и HDMI.",
+      sold: false
+    },
+    {
+      id: 2,
+      title: "Офисное кресло эргономичное (пример)",
+      price: 35000,
+      category: "Мебель",
+      condition: "Б/у, хорошее",
+      image: "images/chair.jpg",
+      desc: "Удобное сетчатое кресло, газлифт работает отлично, регулировка подлокотников.",
+      sold: false
+    },
+    {
+      id: 3,
+      title: "Лазерный принтер HP (пример)",
+      price: 45000,
+      category: "Оргтехника",
+      condition: "Б/у, рабочее",
+      image: "images/printer.jpg",
+      desc: "Печатает чётко, картридж заправлен. Подходит для дома и небольшого офиса.",
+      sold: true
+    }
+  ];
+
+  // ===== ЛОГИКА САЙТА (ниже ничего менять не нужно) =====
+  let activeCategory = "Все";
+  const grid = document.getElementById("grid");
+  const catContainer = document.getElementById("categories");
+  const searchInput = document.getElementById("searchInput");
+  const minPriceInput = document.getElementById("minPrice");
+  const maxPriceInput = document.getElementById("maxPrice");
+  const sortSelect = document.getElementById("sortSelect");
+
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalClose = document.getElementById("modalClose");
+
+  const formatPrice = (n) => Number(n).toLocaleString("ru-RU") + " " + CURRENCY;
+
+  const categories = ["Все", ...new Set(PRODUCTS.map(p => p.category))];
+  categories.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
+    btn.textContent = cat;
+    btn.onclick = () => {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    };
+    catContainer.appendChild(btn);
+  });
+
+  function openModal(item) {
+    document.getElementById("modalImg").src = item.image;
+    document.getElementById("modalPrice").textContent = item.sold ? "ПРОДАНО" : formatPrice(item.price);
+    document.getElementById("modalTitle").textContent = item.title;
+    document.getElementById("modalMeta").textContent = `${item.category} · ${item.condition}`;
+    document.getElementById("modalDesc").textContent = item.desc;
+
+    const tgBtn = document.getElementById("modalTgBtn");
+    if (item.sold) {
+      tgBtn.style.display = "none";
+    } else {
+      tgBtn.style.display = "block";
+      const text = encodeURIComponent(`Здравствуйте! Интересует товар: ${item.title} (${formatPrice(item.price)})`);
+      tgBtn.href = `https://t.me/${TELEGRAM_USERNAME}?text=${text}`;
+    }
+    modalBackdrop.classList.add("open");
+  }
+
+  modalClose.onclick = () => modalBackdrop.classList.remove("open");
+  modalBackdrop.onclick = (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); };
+
+  function render() {
+    const q = searchInput.value.trim().toLowerCase();
+    const min = minPriceInput.value ? Number(minPriceInput.value) : null;
+    const max = maxPriceInput.value ? Number(maxPriceInput.value) : null;
+    const sort = sortSelect.value;
+
+    let list = PRODUCTS.filter(p => {
+      if (activeCategory !== "Все" && p.category !== activeCategory) return false;
+      if (q && !(p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))) return false;
+      if (min !== null && p.price < min) return false;
+      if (max !== null && p.price > max) return false;
+      return true;
+    });
+
+    if (sort === "asc") list.sort((a, b) => a.price - b.price);
+    if (sort === "desc") list.sort((a, b) => b.price - a.price);
+
+    grid.innerHTML = "";
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty">Ничего не найдено</div>';
+      return;
+    }
+
+    list.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card" + (item.sold ? " sold" : "");
+      card.onclick = () => openModal(item);
+      card.innerHTML = `
+        <div class="img-wrap">
+          <img src="${item.image}" alt="${item.title}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e5e7eb%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%239ca3af%22 font-family=%22sans-serif%22 font-size=%2218%22>Нет фото</text></svg>'" />
+          ${item.sold ? '<span class="badge sold">Продано</span>' : `<span class="badge">${item.condition}</span>`}
+        </div>
+        <div class="card-body">
+          <div class="price">${formatPrice(item.price)}</div>
+          <div class="title">${item.title}</div>
+          <div class="desc">${item.desc}</div>
+          <div class="meta"><span>${item.category}</span><span>Подробнее →</span></div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  [searchInput, minPriceInput, maxPriceInput, sortSelect].forEach(el => {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  render();
+</script>
+</body>
+</html>
