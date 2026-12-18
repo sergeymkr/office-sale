@@ -207,5 +207,20 @@ const PRODUCTS = [
     desc: "Classic silver stainless steel design. Elegant black dial, quartz chronograph movement, 44mm case, 5 ATM water resistance, durable mineral crystal. Brand New, Factory Sealed.",
     sold: false
   },
-  
+  {
+    id: 20,
+    title: "HAMILTON H32351145 Collection Jazzmaster Sapphire 34mm",
+    price: 195000,
+    category: "Часы",
+    condition: "Новые, запечатаны",
+    images: [
+      "images/hamilton-1.jpg",
+      "images/hamilton-2.jpg",
+      "images/hamilton-3.jpg",
+      "images/hamilton-4.jpg",
+      "images/hamilton-5.jpg"
+    ],
+    desc: "Collection: Jazzmaster. Crystal: Sapphire, Dial color: Blue, Case material: Stainless steel, Caliber: F05.111, Movement: Quartz, Case size: 34mm, Thickness: 8.1mm, Lug width: 18mm. Brand New Sealed with 2 Year International Warranty Card.",
+    sold: false
+  },
 ];
