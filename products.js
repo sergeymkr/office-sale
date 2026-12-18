@@ -356,9 +356,10 @@ const PRODUCTS = [
     category: "Часы",
     condition: "Новые, в плёнке",
     images: [
-      "images/kiabi-jacket-1.jpeg",
-      "images/kiabi-jacket-2.jpeg",
-      "images/kiabi-jacket-3.jpeg"
+      "images/daniel-1.jpeg",
+      "images/daniel-2.jpeg",
+      "images/daniel-3.jpeg",
+      "images/daniel-4.jpeg"
     ],
     desc: "Мужские наручные часы Daniel Wellington, диаметр 40 мм.",
     sold: false,
