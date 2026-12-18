@@ -545,8 +545,15 @@ const PRODUCTS = [
     category: "Смартфоны",
     condition: "Как новый (2 мес.)",
     images: [
-      "images/z-fold-6-1.jpg",
-      "images/z-fold-6-2.jpg"
+      "images/fold-1.jpg",
+      "images/fold-2.jpg",
+      "images/fold-3.jpg",
+      "images/fold-4.jpg",
+      "images/fold-5.jpg",
+      "images/fold-6.jpg",
+      "images/fold-7.jpg",
+      "images/fold-8.jpg",
+      "images/fold-9.jpg"
     ],
     desc: "7.6\" Dynamic AMOLED 2X (120Hz) + внешний 6.3\" (120Hz), Snapdragon 8 Gen 3, 12GB/256GB, One UI 9.0, Galaxy AI. Камеры: 50MP + 12MP + 10MP, фронтальные 10MP и 4MP. Батарея 4400 mAh, SIM + eSIM, 5G, Wi-Fi 6E, BT 5.3, NFC, Samsung DeX, Secure Folder, IP48, сканер сбоку. 2 месяца в использовании, состояние как новый.",
     sold: false,
