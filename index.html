@@ -274,53 +274,19 @@
       <h2 id="modalTitle"></h2>
       <div class="subtitle" id="modalMeta"></div>
       <p id="modalDesc" style="white-space: pre-line; font-size: 14px;"></p>
-      <a class="tg-btn" id="modalTgBtn" target="_blank" rel="noopener">Написать в Telegram (@sales_yvn)</a>
+      <a class="tg-btn" id="modalTgBtn" target="_blank" rel="noopener">Написать в Telegram</a>
     </div>
   </div>
 </div>
 
+<script src="products.js"></script>
 <script>
-  // ===== НАСТРОЙКИ =====
-  const TELEGRAM_USERNAME = "sales_yvn";
-  const CURRENCY = "AMD";
+  const tgUsername = typeof TELEGRAM_USERNAME !== "undefined" ? TELEGRAM_USERNAME : "sales_yvn";
+  const currency = typeof CURRENCY !== "undefined" ? CURRENCY : "AMD";
+  const items = typeof PRODUCTS !== "undefined" ? PRODUCTS : [];
 
-  // ===== СПИСОК ТОВАРОВ (редактируйте здесь) =====
-  // Фото кладите в папку images/ рядом с index.html
-  // Если товар продан, поменяйте sold: false на sold: true
-  const PRODUCTS = [
-    {
-      id: 1,
-      title: "Монитор Samsung 34\" (пример)",
-      price: 110000,
-      category: "Мониторы",
-      condition: "Б/у, отличное",
-      image: "images/monitor.jpg",
-      desc: "Офисный широкоформатный монитор, без битых пикселей. В комплекте кабель питания и HDMI.",
-      sold: false
-    },
-    {
-      id: 2,
-      title: "Офисное кресло эргономичное (пример)",
-      price: 35000,
-      category: "Мебель",
-      condition: "Б/у, хорошее",
-      image: "images/chair.jpg",
-      desc: "Удобное сетчатое кресло, газлифт работает отлично, регулировка подлокотников.",
-      sold: false
-    },
-    {
-      id: 3,
-      title: "Лазерный принтер HP (пример)",
-      price: 45000,
-      category: "Оргтехника",
-      condition: "Б/у, рабочее",
-      image: "images/printer.jpg",
-      desc: "Печатает чётко, картридж заправлен. Подходит для дома и небольшого офиса.",
-      sold: true
-    }
-  ];
+  document.getElementById("modalTgBtn").textContent = `Написать в Telegram (@${tgUsername})`;
 
-  // ===== ЛОГИКА САЙТА (ниже ничего менять не нужно) =====
   let activeCategory = "Все";
   const grid = document.getElementById("grid");
   const catContainer = document.getElementById("categories");
@@ -332,9 +298,9 @@
   const modalBackdrop = document.getElementById("modalBackdrop");
   const modalClose = document.getElementById("modalClose");
 
-  const formatPrice = (n) => Number(n).toLocaleString("ru-RU") + " " + CURRENCY;
+  const formatPrice = (n) => Number(n).toLocaleString("ru-RU") + " " + currency;
 
-  const categories = ["Все", ...new Set(PRODUCTS.map(p => p.category))];
+  const categories = ["Все", ...new Set(items.map(p => p.category))];
   categories.forEach(cat => {
     const btn = document.createElement("button");
     btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
@@ -361,7 +327,7 @@
     } else {
       tgBtn.style.display = "block";
       const text = encodeURIComponent(`Здравствуйте! Интересует товар: ${item.title} (${formatPrice(item.price)})`);
-      tgBtn.href = `https://t.me/${TELEGRAM_USERNAME}?text=${text}`;
+      tgBtn.href = `https://t.me/${tgUsername}?text=${text}`;
     }
     modalBackdrop.classList.add("open");
   }
@@ -375,7 +341,7 @@
     const max = maxPriceInput.value ? Number(maxPriceInput.value) : null;
     const sort = sortSelect.value;
 
-    let list = PRODUCTS.filter(p => {
+    let list = items.filter(p => {
       if (activeCategory !== "Все" && p.category !== activeCategory) return false;
       if (q && !(p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))) return false;
       if (min !== null && p.price < min) return false;
