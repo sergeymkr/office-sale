@@ -182,7 +182,11 @@ const PRODUCTS = [
     price: 15000,
     category: "Одежда",
     condition: "Новая",
-    image: "images/jacket-kiabi.jpg",
+    images: [
+      "images/mbp-m3-pro-16-1.jpg",
+      "images/mbp-m3-pro-16-2.jpg",
+      "images/mbp-m3-pro-16-3.jpg"
+    ],
     desc: "Прямой крой, воротник-стойка. Состав: верх, наполнитель и подкладка — 100% полиэстер.",
     sold: false
   }
