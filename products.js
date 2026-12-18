@@ -217,7 +217,11 @@ const PRODUCTS = [
     price: 129000,
     category: "Комплектующие",
     condition: "Новый, запечатан (US)",
-    image: "images/samsung-9100-pro-1tb.jpg",
+    images: [
+      "images/kiabi-jacket-1.jpeg",
+      "images/kiabi-jacket-2.jpeg",
+      "images/kiabi-jacket-3.jpeg"
+    ],
     desc: "PCIe 5.0x4 M.2 2280 (MZ-VAP1T0CW). Чтение до 14 800 MB/s, запись до 13 400 MB/s. Отлично подходит для PS5 и ИИ-задач. Проверка через Samsung Magician.",
     sold: false,
     i18n: {
@@ -260,10 +264,10 @@ const PRODUCTS = [
     category: "Периферия",
     condition: "Новая, запечатана",
     images: [
-      "images/magickeyboard-1.jpg",
-      "images/magickeyboard-2.jpg",
-      "images/magickeyboard-3.jpg",
-      "images/magickeyboard-4.jpg"
+      "images/magickeyboard-1.jpeg",
+      "images/magickeyboard-2.jpeg",
+      "images/magickeyboard-3.jpeg",
+      "images/magickeyboard-4.jpeg"
     ],
     desc: "Беспроводная клавиатура Apple Magic Keyboard с USB-C, белая (US English).",
     sold: false,
@@ -283,9 +287,9 @@ const PRODUCTS = [
     category: "Периферия",
     condition: "Новая, запечатана",
     images: [
-      "images/trackpad-1.jpg",
-      "images/trackpad-2.jpg",
-      "images/trackpad-3.jpg"
+      "images/trackpad-1.jpeg",
+      "images/trackpad-2.jpeg",
+      "images/trackpad-3.jpeg"
     ],
     desc: "Multi-Touch с Force Touch и USB-C для Mac, iPad и Apple Vision Pro.",
     sold: false,
@@ -305,9 +309,9 @@ const PRODUCTS = [
     category: "Компьютеры",
     condition: "Новый, запечатан",
     images: [
-      "images/kiabi-jacket-1.jpg",
-      "images/kiabi-jacket-2.jpg",
-      "images/kiabi-jacket-3.jpg"
+      "images/kiabi-jacket-1.jpeg",
+      "images/kiabi-jacket-2.jpeg",
+      "images/kiabi-jacket-3.jpeg"
     ],
     desc: "10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16 GB RAM, 512 GB SSD (быстрее базовой 256GB версии). 3x Thunderbolt 4. 1 год гарантии Apple с момента активации.",
     sold: false,
@@ -327,9 +331,9 @@ const PRODUCTS = [
     category: "Компьютеры",
     condition: "Новый, запечатан",
     images: [
-      "images/kiabi-jacket-1.jpg",
-      "images/kiabi-jacket-2.jpg",
-      "images/kiabi-jacket-3.jpg"
+      "images/kiabi-jacket-1.jpeg",
+      "images/kiabi-jacket-2.jpeg",
+      "images/kiabi-jacket-3.jpeg"
     ],
     desc: "12-Core CPU (8P+4E), 16-Core GPU, 24 GB RAM (273 GB/s), 512 GB SSD, 3x Thunderbolt 5 (до 120 Gbps), Gigabit Ethernet, HDMI, 2x USB-C. 1 год гарантии Apple с активации.",
     sold: false,
@@ -348,7 +352,11 @@ const PRODUCTS = [
     price: 49000,
     category: "Часы",
     condition: "Новые, в плёнке",
-    image: "images/watch-dw.jpg",
+    images: [
+      "images/kiabi-jacket-1.jpeg",
+      "images/kiabi-jacket-2.jpeg",
+      "images/kiabi-jacket-3.jpeg"
+    ],
     desc: "Мужские наручные часы Daniel Wellington, диаметр 40 мм.",
     sold: false,
     i18n: {
@@ -367,9 +375,9 @@ const PRODUCTS = [
     category: "Часы",
     condition: "Новые, в плёнке",
     images: [
-      "images/kiabi-jacket-1.jpg",
-      "images/kiabi-jacket-2.jpg",
-      "images/kiabi-jacket-3.jpg"
+      "images/kiabi-jacket-1.jpeg",
+      "images/kiabi-jacket-2.jpeg",
+      "images/kiabi-jacket-3.jpeg"
     ],
     desc: "Мужские кварцевые многофункциональные часы, корпус 42 мм, кожаный ремешок.",
     sold: false,
@@ -389,9 +397,9 @@ const PRODUCTS = [
     category: "Часы",
     condition: "Новые, в плёнке",
     images: [
-      "images/kiabi-jacket-1.jpg",
-      "images/kiabi-jacket-2.jpg",
-      "images/kiabi-jacket-3.jpg"
+      "images/kiabi-jacket-1.jpeg",
+      "images/kiabi-jacket-2.jpeg",
+      "images/kiabi-jacket-3.jpeg"
     ],
     desc: "Мужские часы Citizen Corso с сапфировым стеклом. В коробке с документацией.",
     sold: false,
@@ -411,9 +419,9 @@ const PRODUCTS = [
     category: "Одежда",
     condition: "Новая",
     images: [
-      "images/kiabi-jacket-1.jpg",
-      "images/kiabi-jacket-2.jpg",
-      "images/kiabi-jacket-3.jpg"
+      "images/kiabi-jacket-1.jpeg",
+      "images/kiabi-jacket-2.jpeg",
+      "images/kiabi-jacket-3.jpeg"
     ],
     desc: "Прямой крой, воротник-стойка. Состав: верх, наполнитель и подкладка — 100% полиэстер.",
     sold: false,
@@ -434,12 +442,12 @@ const PRODUCTS = [
     category: "Часы",
     condition: "Новые, в плёнке",
     images: [
-      "images/fossil-1.jpg",
-      "images/fossil-2.jpg",
-      "images/fossil-3.jpg",
-      "images/fossil-4.jpg",
-      "images/fossil-5.jpg",
-      "images/fossil-6.jpg"
+      "images/fossil-1.jpeg",
+      "images/fossil-2.jpeg",
+      "images/fossil-3.jpeg",
+      "images/fossil-4.jpeg",
+      "images/fossil-5.jpeg",
+      "images/fossil-6.jpeg"
     ],
     desc: "Classic silver stainless steel design. Elegant black dial, quartz chronograph movement, 44mm case, 5 ATM water resistance, durable mineral crystal. Brand New, Factory Sealed.",
     sold: false,
