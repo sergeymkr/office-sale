@@ -39,7 +39,14 @@ const PRODUCTS = [
     price: 79000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    image: "images/mx-keys-combo-gen2.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "В комплекте: мышь Logitech MX Master 3S, клавиатура MX Keys S (полноразмерная), подставка для рук и ресивер Logi Bolt.",
     sold: false
   },
@@ -49,7 +56,14 @@ const PRODUCTS = [
     price: 0,
     category: "Планшеты",
     condition: "Уточнить в ЛС",
-    image: "images/ipad-11-a16.jpg",
+    images: [
+      "images/ipad-1.jpg",
+      "images/ipad-2.jpg",
+      "images/ipad-3.jpg",
+      "images/ipad-4.jpg",
+      "images/ipad-5.jpg",
+      "images/ipad-6.jpg"
+    ],
     desc: "Планшет Apple iPad 11\" (A16, 128GB) в комплекте с магнитным чехлом Apple Folio Magnetic Case. Цену уточняйте в Telegram.",
     sold: false
   },
@@ -59,7 +73,14 @@ const PRODUCTS = [
     price: 19000,
     category: "Аксессуары",
     condition: "Новый, запечатан",
-    image: "images/apple-140w.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "Оригинальное зарядное устройство Apple 140W USB-C для MacBook Pro / Pro Max.",
     sold: false
   },
@@ -69,7 +90,14 @@ const PRODUCTS = [
     price: 49000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    image: "images/mx-master-4.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "Эргономичная беспроводная мышь с тактильной отдачей (Haptics), 8K DPI, тихие клики, USB-C, ресивер Logi Bolt. Совместима с Windows и macOS.",
     sold: false
   },
@@ -79,7 +107,14 @@ const PRODUCTS = [
     price: 129000,
     category: "Комплектующие",
     condition: "Новый, запечатан (US)",
-    image: "images/samsung-9100-pro-1tb.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "PCIe 5.0x4 M.2 2280 (MZ-VAP1T0CW). Чтение до 14 800 MB/s, запись до 13 400 MB/s. Отлично подходит для PS5 и ИИ-задач. Проверка через Samsung Magician.",
     sold: false
   },
@@ -89,7 +124,14 @@ const PRODUCTS = [
     price: 35000,
     category: "Аксессуары",
     condition: "Новый, запечатан",
-    image: "images/ps5-dualsense-red.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "Беспроводной геймпад DualSense CFI-ZCT2W в цвете Techno Red.",
     sold: false
   },
@@ -99,7 +141,14 @@ const PRODUCTS = [
     price: 39000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    image: "images/magic-keyboard-usbc.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "Беспроводная клавиатура Apple Magic Keyboard с USB-C, белая (US English).",
     sold: false
   },
@@ -109,7 +158,14 @@ const PRODUCTS = [
     price: 55000,
     category: "Периферия",
     condition: "Новый, запечатан",
-    image: "images/magic-trackpad-3.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "Multi-Touch с Force Touch и USB-C для Mac, iPad и Apple Vision Pro.",
     sold: false
   },
@@ -119,7 +175,14 @@ const PRODUCTS = [
     price: 415000,
     category: "Компьютеры",
     condition: "Новый, запечатан",
-    image: "images/mac-mini-m4-512.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16 GB RAM, 512 GB SSD (быстрее базовой 256GB версии). 3x Thunderbolt 4. 1 год гарантии Apple с момента активации.",
     sold: false
   },
@@ -129,7 +192,14 @@ const PRODUCTS = [
     price: 695000,
     category: "Компьютеры",
     condition: "Новый, запечатан",
-    image: "images/mac-mini-m4-pro.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "12-Core CPU (8P+4E), 16-Core GPU, 24 GB RAM (273 GB/s), 512 GB SSD, 3x Thunderbolt 5 (до 120 Gbps), Gigabit Ethernet, HDMI, 2x USB-C. 1 год гарантии Apple с активации.",
     sold: false
   },
@@ -156,7 +226,14 @@ const PRODUCTS = [
     price: 65000,
     category: "Часы",
     condition: "Новые, в плёнке",
-    image: "images/watch-armani.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "Мужские кварцевые многофункциональные часы, корпус 42 мм, кожаный ремешок.",
     sold: false
   },
@@ -166,7 +243,14 @@ const PRODUCTS = [
     price: 99000,
     category: "Часы",
     condition: "Новые, в плёнке",
-    image: "images/watch-citizen.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "Мужские часы Citizen Corso с сапфировым стеклом. В коробке с документацией.",
     sold: false
   },
