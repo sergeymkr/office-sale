@@ -885,7 +885,11 @@
     if (updateUrl) {
       history.replaceState(history.state, "", buildUrl({ id: activeProductId }));
     }
-
+    const brandEl = document.getElementById("brandHome");
+    brandEl.classList.remove("lang-anim");
+    void brandEl.offsetWidth;
+    brandEl.classList.add("lang-anim");
+    
     applyStaticTranslations();
     renderCategories();
     render();
