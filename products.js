@@ -620,7 +620,14 @@ const PRODUCTS = [
     condition: "Новый",
     images: [
       "images/dell-p3223qe-1.jpg",
-      "images/dell-p3223qe-2.jpg"
+      "images/dell-p3223qe-2.jpg",
+      "images/dell-p3223qe-3.jpg",
+      "images/dell-p3223qe-4.jpg",
+      "images/dell-p3223qe-5.jpg",
+      "images/dell-p3223qe-6.jpg",
+      "images/dell-p3223qe-7.jpg",
+      "images/dell-p3223qe-8.jpg",
+      "images/dell-p3223qe-9.jpg"
     ],
     desc: "32\" 4K UHD (3840×2160), 60Hz, IPS, серия Dell P/Professional. Порты: HDMI (HDCP 2.2), DisplayPort 1.4 (HDCP 2.2), USB-C 3.2 Gen 1 upstream (PD до 90W), 4× USB 3.2 Gen 1 downstream, LAN (RJ45 Ethernet 1GbE).",
     sold: false,
