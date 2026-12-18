@@ -6,14 +6,17 @@
   <title>Распродажа офиса — Каталог</title>
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #f6f7f9;
       --card: #ffffff;
       --text: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
-      --accent: #0088cc; /* Цвет Telegram */
-      --accent-hover: #006fa6;
+      --accent: #3d7599;
+      --accent-hover: #2f5e7d;
+      --tg: #0088cc;
+      --wa: #25d366;
       --sold: #ef4444;
+      --pill-bg: #eef5fa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,14 +24,14 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
     .container {
       max-width: 1120px;
@@ -42,6 +45,9 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 12px;
+    }
+    .brand {
+      cursor: pointer;
     }
     h1 { font-size: 20px; font-weight: 700; }
     .subtitle { font-size: 13px; color: var(--muted); }
@@ -100,6 +106,7 @@
     .price-sort input { width: 95px; padding: 6px 10px; }
     .price-sort select { padding: 6px 10px; }
 
+    /* Сетка каталога */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -170,29 +177,100 @@
       display: flex;
       justify-content: space-between;
     }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      grid-column: 1 / -1;
+    }
 
-    /* Модальное окно товара */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      display: none;
+    /* Страница товара в стиле Tovgram */
+    .hidden { display: none !important; }
+    .detail-page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: 8px;
+    }
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .breadcrumbs a {
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .breadcrumbs a:hover { color: var(--text); text-decoration: underline; }
+    .detail-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .detail-price {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .detail-price span.curr {
+      font-size: 18px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--pill-bg);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .gallery-box {
+      position: relative;
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 440px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      margin-bottom: 12px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      border-radius: 16px;
-      max-width: 560px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
+    .gallery-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
     }
-    .modal-close {
+    .gallery-counter {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(17,24,39,0.72);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .gallery-expand {
       position: absolute;
       top: 12px;
       right: 12px;
@@ -200,34 +278,148 @@
       height: 34px;
       border-radius: 50%;
       border: none;
-      background: rgba(255,255,255,0.9);
-      font-size: 20px;
+      background: rgba(17,24,39,0.72);
+      color: #fff;
+      font-size: 15px;
       cursor: pointer;
     }
-    .modal img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      background: #e5e7eb;
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.92);
+      color: #111827;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
-    .modal-content { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-    .tg-btn {
-      display: block;
-      text-align: center;
+    .gallery-nav.prev { left: 12px; }
+    .gallery-nav.next { right: 12px; }
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+      padding-bottom: 4px;
+    }
+    .thumbs img {
+      width: 68px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.7;
+    }
+    .thumbs img.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
       background: var(--accent);
       color: #fff;
       text-decoration: none;
-      padding: 12px 16px;
-      border-radius: 10px;
+      font-size: 15px;
       font-weight: 600;
-      margin-top: 8px;
+      margin-bottom: 24px;
+      transition: background 0.15s;
     }
-    .tg-btn:hover { background: var(--accent-hover); }
-    .empty {
-      text-align: center;
+    .cta-btn:hover { background: var(--accent-hover); }
+    .cta-btn.sold-btn {
+      background: #9ca3af;
+      pointer-events: none;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 24px 0 12px;
+    }
+    .desc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 15px;
+      white-space: pre-line;
+      color: #1f2937;
+    }
+    .share-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 24px;
+      font-size: 14px;
       color: var(--muted);
-      padding: 40px 16px;
-      grid-column: 1 / -1;
+    }
+    .share-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .share-btn.tg { background: var(--tg); }
+    .share-btn.wa { background: var(--wa); }
+    .share-btn.copy { background: #e5e7eb; color: #374151; }
+    .similar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    /* Полноэкранный просмотр фото */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .gallery-box { height: 320px; }
+      .detail-title { font-size: 22px; }
+      .detail-price { font-size: 24px; }
     }
   </style>
 </head>
@@ -236,7 +428,7 @@
 <header>
   <div class="container">
     <div class="top-bar">
-      <div>
+      <div class="brand" id="brandHome">
         <h1>Распродажа офиса</h1>
         <div class="subtitle">Ереван · Самовывоз / Проверка на месте</div>
       </div>
@@ -245,7 +437,7 @@
       </div>
     </div>
 
-    <div class="filters">
+    <div class="filters" id="filtersBar">
       <div class="categories" id="categories"></div>
       <div class="price-sort">
         <input type="number" id="minPrice" placeholder="Цена от" />
@@ -261,22 +453,58 @@
 </header>
 
 <main class="container">
-  <div class="grid" id="grid"></div>
+  <!-- Вид 1: Каталог -->
+  <div id="catalogView">
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- Вид 2: Страница товара (в стиле Tovgram) -->
+  <div id="detailView" class="detail-page hidden">
+    <div class="breadcrumbs">
+      <a id="crumbHome">Каталог</a>
+      <span>›</span>
+      <a id="crumbCat"></a>
+      <span>›</span>
+      <span id="crumbTitle"></span>
+    </div>
+
+    <h2 class="detail-title" id="detailTitle"></h2>
+    <div class="detail-price" id="detailPrice"></div>
+    <div class="detail-badges">
+      <span class="pill">📍 Ереван</span>
+      <span id="detailCondition"></span>
+    </div>
+
+    <div class="gallery-box">
+      <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+      <button class="gallery-expand" id="galleryExpand" title="На весь экран">⤢</button>
+      <button class="gallery-nav prev hidden" id="galleryPrev">‹</button>
+      <img id="galleryMain" src="" alt="" />
+      <button class="gallery-nav next hidden" id="galleryNext">›</button>
+    </div>
+    <div class="thumbs" id="galleryThumbs"></div>
+
+    <a class="cta-btn" id="detailTgBtn" target="_blank" rel="noopener">Написать в Telegram</a>
+
+    <div class="section-title">Описание</div>
+    <div class="desc-card" id="detailDesc"></div>
+
+    <div class="share-row">
+      <span>Поделиться:</span>
+      <a class="share-btn tg" id="shareTg" target="_blank" rel="noopener" title="Telegram">✈</a>
+      <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener" title="WhatsApp">✆</a>
+      <button class="share-btn copy" id="shareCopy" title="Скопировать ссылку">⧉</button>
+      <span id="copyHint" style="font-size:12px; color:var(--accent);"></span>
+    </div>
+
+    <div class="section-title">Похожие товары</div>
+    <div class="similar-grid" id="similarGrid"></div>
+  </div>
 </main>
 
-<!-- Окно подробностей товара -->
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal">
-    <button class="modal-close" id="modalClose">&times;</button>
-    <img id="modalImg" src="" alt="" />
-    <div class="modal-content">
-      <div class="price" id="modalPrice"></div>
-      <h2 id="modalTitle"></h2>
-      <div class="subtitle" id="modalMeta"></div>
-      <p id="modalDesc" style="white-space: pre-line; font-size: 14px;"></p>
-      <a class="tg-btn" id="modalTgBtn" target="_blank" rel="noopener">Написать в Telegram</a>
-    </div>
-  </div>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="" />
 </div>
 
 <script src="products.js"></script>
@@ -285,9 +513,24 @@
   const currency = typeof CURRENCY !== "undefined" ? CURRENCY : "AMD";
   const items = typeof PRODUCTS !== "undefined" ? PRODUCTS : [];
 
-  document.getElementById("modalTgBtn").textContent = `Написать в Telegram (@${tgUsername})`;
+  const placeholderImg = 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e5e7eb%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%239ca3af%22 font-family=%22sans-serif%22 font-size=%2218%22>Нет фото</text></svg>';
+
+  const getImages = (item) => {
+    if (Array.isArray(item.images) && item.images.length) return item.images;
+    if (item.image) return [item.image];
+    return [placeholderImg];
+  };
+
+  const formatNum = (n) => Number(n).toLocaleString("ru-RU");
+  const formatPrice = (n) => formatNum(n) + " " + currency;
 
   let activeCategory = "Все";
+  let currentImages = [];
+  let currentImgIdx = 0;
+
+  const catalogView = document.getElementById("catalogView");
+  const detailView = document.getElementById("detailView");
+  const filtersBar = document.getElementById("filtersBar");
   const grid = document.getElementById("grid");
   const catContainer = document.getElementById("categories");
   const searchInput = document.getElementById("searchInput");
@@ -295,11 +538,7 @@
   const maxPriceInput = document.getElementById("maxPrice");
   const sortSelect = document.getElementById("sortSelect");
 
-  const modalBackdrop = document.getElementById("modalBackdrop");
-  const modalClose = document.getElementById("modalClose");
-
-  const formatPrice = (n) => Number(n).toLocaleString("ru-RU") + " " + currency;
-
+  // Категории
   const categories = ["Все", ...new Set(items.map(p => p.category))];
   categories.forEach(cat => {
     const btn = document.createElement("button");
@@ -307,33 +546,143 @@
     btn.textContent = cat;
     btn.onclick = () => {
       activeCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      updateCategoryButtons();
+      showCatalog();
       render();
     };
     catContainer.appendChild(btn);
   });
 
-  function openModal(item) {
-    document.getElementById("modalImg").src = item.image;
-    document.getElementById("modalPrice").textContent = item.sold ? "ПРОДАНО" : formatPrice(item.price);
-    document.getElementById("modalTitle").textContent = item.title;
-    document.getElementById("modalMeta").textContent = `${item.category} · ${item.condition}`;
-    document.getElementById("modalDesc").textContent = item.desc;
-
-    const tgBtn = document.getElementById("modalTgBtn");
-    if (item.sold) {
-      tgBtn.style.display = "none";
-    } else {
-      tgBtn.style.display = "block";
-      const text = encodeURIComponent(`Здравствуйте! Интересует товар: ${item.title} (${formatPrice(item.price)})`);
-      tgBtn.href = `https://t.me/${tgUsername}?text=${text}`;
-    }
-    modalBackdrop.classList.add("open");
+  function updateCategoryButtons() {
+    document.querySelectorAll(".cat-btn").forEach(b => {
+      b.classList.toggle("active", b.textContent === activeCategory);
+    });
   }
 
-  modalClose.onclick = () => modalBackdrop.classList.remove("open");
-  modalBackdrop.onclick = (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); };
+  function showCatalog(pushUrl = true) {
+    detailView.classList.add("hidden");
+    catalogView.classList.remove("hidden");
+    filtersBar.classList.remove("hidden");
+    if (pushUrl && window.location.search) {
+      history.pushState({}, "", window.location.pathname);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function setGalleryIndex(idx) {
+    currentImgIdx = (idx + currentImages.length) % currentImages.length;
+    const main = document.getElementById("galleryMain");
+    main.onerror = () => { main.src = placeholderImg; };
+    main.src = currentImages[currentImgIdx];
+    document.getElementById("galleryCounter").textContent = `${currentImgIdx + 1} / ${currentImages.length}`;
+    document.querySelectorAll("#galleryThumbs img").forEach((img, i) => {
+      img.classList.toggle("active", i === currentImgIdx);
+    });
+  }
+
+  function openProduct(item, pushUrl = true) {
+    catalogView.classList.add("hidden");
+    filtersBar.classList.add("hidden");
+    detailView.classList.remove("hidden");
+
+    if (pushUrl) {
+      history.pushState({ id: item.id }, "", `?id=${encodeURIComponent(item.id)}`);
+    }
+
+    document.getElementById("crumbCat").textContent = item.category;
+    document.getElementById("crumbCat").onclick = () => {
+      activeCategory = item.category;
+      updateCategoryButtons();
+      showCatalog();
+      render();
+    };
+    document.getElementById("crumbTitle").textContent = item.title;
+
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailPrice").innerHTML = item.sold
+      ? "ПРОДАНО"
+      : `${formatNum(item.price)} <span class="curr">${currency}</span>`;
+    document.getElementById("detailCondition").textContent = item.condition || "";
+    document.getElementById("detailDesc").textContent = item.desc || "";
+
+    // Галерея
+    currentImages = getImages(item);
+    const hasMany = currentImages.length > 1;
+    document.getElementById("galleryPrev").classList.toggle("hidden", !hasMany);
+    document.getElementById("galleryNext").classList.toggle("hidden", !hasMany);
+
+    const thumbs = document.getElementById("galleryThumbs");
+    thumbs.innerHTML = "";
+    if (hasMany) {
+      currentImages.forEach((src, i) => {
+        const t = document.createElement("img");
+        t.src = src;
+        t.onerror = () => { t.src = placeholderImg; };
+        t.onclick = () => setGalleryIndex(i);
+        thumbs.appendChild(t);
+      });
+    }
+    setGalleryIndex(0);
+
+    // Кнопка Telegram
+    const tgBtn = document.getElementById("detailTgBtn");
+    if (item.sold) {
+      tgBtn.className = "cta-btn sold-btn";
+      tgBtn.textContent = "Товар продан";
+      tgBtn.removeAttribute("href");
+    } else {
+      tgBtn.className = "cta-btn";
+      tgBtn.textContent = `✈ Написать в Telegram (@${tgUsername})`;
+      const msg = encodeURIComponent(`Здравствуйте! Интересует товар: ${item.title} (${formatPrice(item.price)})`);
+      tgBtn.href = `https://t.me/${tgUsername}?text=${msg}`;
+    }
+
+    // Поделиться
+    const pageUrl = window.location.href;
+    document.getElementById("shareTg").href = `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(item.title)}`;
+    document.getElementById("shareWa").href = `https://wa.me/?text=${encodeURIComponent(item.title + " — " + pageUrl)}`;
+    document.getElementById("copyHint").textContent = "";
+    document.getElementById("shareCopy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(pageUrl);
+        document.getElementById("copyHint").textContent = "Скопировано";
+      } catch {
+        document.getElementById("copyHint").textContent = pageUrl;
+      }
+    };
+
+    // Похожие товары
+    const similarGrid = document.getElementById("similarGrid");
+    similarGrid.innerHTML = "";
+    let similar = items.filter(p => p.id !== item.id && p.category === item.category);
+    if (similar.length < 3) {
+      const others = items.filter(p => p.id !== item.id && p.category !== item.category);
+      similar = [...similar, ...others];
+    }
+    similar.slice(0, 3).forEach(s => similarGrid.appendChild(createCard(s)));
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function createCard(item) {
+    const imgs = getImages(item);
+    const card = document.createElement("div");
+    card.className = "card" + (item.sold ? " sold" : "");
+    card.onclick = () => openProduct(item);
+    card.innerHTML = `
+      <div class="img-wrap">
+        <img src="${imgs[0]}" alt="${item.title}" onerror="this.src='${placeholderImg}'" />
+        ${item.sold ? '<span class="badge sold">Продано</span>' : `<span class="badge">${item.condition}</span>`}
+      </div>
+      <div class="card-body">
+        <div class="price">${formatPrice(item.price)}</div>
+        <div class="title">${item.title}</div>
+        <div class="desc">${item.desc}</div>
+        <div class="meta"><span>${item.category}</span><span>Подробнее →</span></div>
+      </div>
+    `;
+    return card;
+  }
 
   function render() {
     const q = searchInput.value.trim().toLowerCase();
@@ -357,33 +706,41 @@
       grid.innerHTML = '<div class="empty">Ничего не найдено</div>';
       return;
     }
-
-    list.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "card" + (item.sold ? " sold" : "");
-      card.onclick = () => openModal(item);
-      card.innerHTML = `
-        <div class="img-wrap">
-          <img src="${item.image}" alt="${item.title}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e5e7eb%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%239ca3af%22 font-family=%22sans-serif%22 font-size=%2218%22>Нет фото</text></svg>'" />
-          ${item.sold ? '<span class="badge sold">Продано</span>' : `<span class="badge">${item.condition}</span>`}
-        </div>
-        <div class="card-body">
-          <div class="price">${formatPrice(item.price)}</div>
-          <div class="title">${item.title}</div>
-          <div class="desc">${item.desc}</div>
-          <div class="meta"><span>${item.category}</span><span>Подробнее →</span></div>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
+    list.forEach(item => grid.appendChild(createCard(item)));
   }
 
-  [searchInput, minPriceInput, maxPriceInput, sortSelect].forEach(el => {
+  // Навигация и события
+  document.getElementById("brandHome").onclick = () => { activeCategory = "Все"; updateCategoryButtons(); showCatalog(); render(); };
+  document.getElementById("crumbHome").onclick = () => showCatalog();
+  document.getElementById("galleryPrev").onclick = () => setGalleryIndex(currentImgIdx - 1);
+  document.getElementById("galleryNext").onclick = () => setGalleryIndex(currentImgIdx + 1);
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const openLightbox = () => { lightboxImg.src = currentImages[currentImgIdx]; lightbox.classList.add("open"); };
+  document.getElementById("galleryExpand").onclick = openLightbox;
+  document.getElementById("galleryMain").onclick = openLightbox;
+  document.getElementById("lightboxClose").onclick = () => lightbox.classList.remove("open");
+  lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); };
+
+  searchInput.addEventListener("input", () => { showCatalog(); render(); });
+  [minPriceInput, maxPriceInput, sortSelect].forEach(el => {
     el.addEventListener("input", render);
     el.addEventListener("change", render);
   });
 
+  window.addEventListener("popstate", () => {
+    const id = new URLSearchParams(window.location.search).get("id");
+    const found = id ? items.find(p => String(p.id) === id) : null;
+    if (found) openProduct(found, false);
+    else showCatalog(false);
+  });
+
+  // Инициализация (если открыли прямую ссылку ?id=...)
   render();
+  const initialId = new URLSearchParams(window.location.search).get("id");
+  const initialItem = initialId ? items.find(p => String(p.id) === initialId) : null;
+  if (initialItem) openProduct(initialItem, false);
 </script>
 </body>
 </html>
