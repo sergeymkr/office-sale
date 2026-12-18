@@ -634,7 +634,11 @@ const PRODUCTS = [
     condition: "Новый",
     images: [
       "images/dell-u2723qe-1.jpg",
-      "images/dell-u2723qe-2.jpg"
+      "images/dell-u2723qe-2.jpg",
+      "images/dell-u2723qe-3.jpg",
+      "images/dell-u2723qe-4.jpg",
+      "images/dell-u2723qe-5.jpg",
+      "images/dell-u2723qe-6.jpg"
     ],
     desc: "27\" безрамочный 4K UHD (3840×2160), 5ms, IPS, Low Blue Light, Daisy Chain, полноценный док-хаб. Порты: HDMI (HDCP 2.2), DP 1.4, DP-out, USB-C 3.2 Gen 2 upstream (DP 1.4 Alt Mode, PD до 90W), USB-C 3.2 Gen 2 downstream (15W), 4× USB 3.2 Gen 2 downstream, USB BC 1.2, Audio line-out, LAN (RJ45 1GbE).",
     sold: false,
