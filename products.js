@@ -1,10 +1,38 @@
 // ===== НАСТРОЙКИ =====
 const TELEGRAM_USERNAME = "sales_yvn";
 const CURRENCY = "AMD";
+const DEFAULT_LANG = "ru";
+
+const UI_I18N = {
+  ru: {
+    brandTitle: "Распродажа офиса",
+    brandSub: "Ереван · Самовывоз / Проверка на месте",
+    search: "Поиск по названию или описанию...",
+    all: "Все",
+    sold: "Продано",
+    descTitle: "Описание",
+    share: "Поделиться:",
+    similar: "Похожие товары",
+    tgCta: (u) => `✈ Написать в Telegram (@${u})`
+  },
+  en: {
+    brandTitle: "Office Clearance",
+    brandSub: "Yerevan · Pickup / On-site check",
+    search: "Search by title or description...",
+    all: "All",
+    sold: "Sold",
+    descTitle: "Description",
+    share: "Share:",
+    similar: "Similar listings",
+    tgCta: (u) => `✈ Message on Telegram (@${u})`
+  }
+};
+
+function getProductField(item, field, lang = DEFAULT_LANG) {
+  return (item.i18n && item.i18n[lang] && item.i18n[lang][field]) || item[field] || "";
+}
 
 // ===== СПИСОК ТОВАРОВ =====
-// Фото кладите в папку images/ под указанными ниже именами (или поменяйте пути)
-// Чтобы отметить товар проданным, поменяйте sold: false на sold: true
 const PRODUCTS = [
   {
     id: 3,
@@ -14,7 +42,15 @@ const PRODUCTS = [
     condition: "Как новый (9 циклов)",
     image: "images/mbp-m3-pro-16.jpg",
     desc: "16.2\" Liquid Retina XDR (3456×2234, 120 Hz ProMotion, HDR), 12-Core CPU, 18-Core GPU, 18 GB RAM, 512 GB SSD. Батарея: 9 циклов, 100%. В комплекте документация, зарядка 140W и кабель MagSafe 3.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Компьютеры", condition: "Как новый (9 циклов)" },
+      en: {
+        category: "Computers",
+        condition: "Like new (9 cycles)",
+        desc: "16.2\" Liquid Retina XDR (3456×2234, 120 Hz ProMotion, HDR), 12-Core CPU, 18-Core GPU, 18 GB RAM, 512 GB SSD. Battery: 9 cycles, 100%. Includes documentation, 140W charger, and MagSafe 3 cable."
+      }
+    }
   },
   {
     id: 4,
@@ -22,16 +58,17 @@ const PRODUCTS = [
     price: 39000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/logitech-brio-4k.jpg",
     desc: "Ultra HD веб-камера с HDR, Windows Hello, 5x цифровой зум, двойные микрофоны с шумоподавлением, угол обзора 90°/78°/65°. Проверка S/N через Logi Capture.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Периферия", condition: "Новая, запечатана" },
+      en: {
+        category: "Peripherals",
+        condition: "New, sealed",
+        desc: "Ultra HD webcam with HDR, Windows Hello, 5x digital zoom, dual noise-canceling mics, 90°/78°/65° FOV. Serial verification via Logi Capture."
+      }
+    }
   },
   {
     id: 5,
@@ -39,16 +76,17 @@ const PRODUCTS = [
     price: 79000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/mx-keys-combo-gen2.jpg",
     desc: "В комплекте: мышь Logitech MX Master 3S, клавиатура MX Keys S (полноразмерная), подставка для рук и ресивер Logi Bolt.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Периферия", condition: "Новая, запечатана" },
+      en: {
+        category: "Peripherals",
+        condition: "New, sealed",
+        desc: "Includes Logitech MX Master 3S mouse, full-size MX Keys S keyboard, palm rest, and Logi Bolt receiver."
+      }
+    }
   },
   {
     id: 6,
@@ -56,16 +94,17 @@ const PRODUCTS = [
     price: 0,
     category: "Планшеты",
     condition: "Уточнить в ЛС",
-    images: [
-      "images/ipad-1.jpg",
-      "images/ipad-2.jpg",
-      "images/ipad-3.jpg",
-      "images/ipad-4.jpg",
-      "images/ipad-5.jpg",
-      "images/ipad-6.jpg"
-    ],
+    image: "images/ipad-11-a16.jpg",
     desc: "Планшет Apple iPad 11\" (A16, 128GB) в комплекте с магнитным чехлом Apple Folio Magnetic Case. Цену уточняйте в Telegram.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Планшеты", condition: "Уточнить в ЛС" },
+      en: {
+        category: "Tablets",
+        condition: "Ask in DM",
+        desc: "Apple iPad 11\" (A16, 128GB) with Apple Folio Magnetic Case. Ask for price on Telegram."
+      }
+    }
   },
   {
     id: 7,
@@ -73,16 +112,17 @@ const PRODUCTS = [
     price: 19000,
     category: "Аксессуары",
     condition: "Новый, запечатан",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/apple-140w.jpg",
     desc: "Оригинальное зарядное устройство Apple 140W USB-C для MacBook Pro / Pro Max.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Аксессуары", condition: "Новый, запечатан" },
+      en: {
+        category: "Accessories",
+        condition: "New, sealed",
+        desc: "Genuine Apple 140W USB-C power adapter for MacBook Pro / Pro Max."
+      }
+    }
   },
   {
     id: 8,
@@ -90,16 +130,17 @@ const PRODUCTS = [
     price: 49000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/mx-master-4.jpg",
     desc: "Эргономичная беспроводная мышь с тактильной отдачей (Haptics), 8K DPI, тихие клики, USB-C, ресивер Logi Bolt. Совместима с Windows и macOS.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Периферия", condition: "Новая, запечатана" },
+      en: {
+        category: "Peripherals",
+        condition: "New, sealed",
+        desc: "Ergonomic wireless mouse with haptics, 8K DPI, quiet clicks, USB-C, and Logi Bolt receiver. Works with Windows and macOS."
+      }
+    }
   },
   {
     id: 9,
@@ -107,16 +148,17 @@ const PRODUCTS = [
     price: 129000,
     category: "Комплектующие",
     condition: "Новый, запечатан (US)",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/samsung-9100-pro-1tb.jpg",
     desc: "PCIe 5.0x4 M.2 2280 (MZ-VAP1T0CW). Чтение до 14 800 MB/s, запись до 13 400 MB/s. Отлично подходит для PS5 и ИИ-задач. Проверка через Samsung Magician.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Комплектующие", condition: "Новый, запечатан (US)" },
+      en: {
+        category: "Components",
+        condition: "New, sealed (US)",
+        desc: "PCIe 5.0x4 M.2 2280 (MZ-VAP1T0CW). Up to 14,800 MB/s read and 13,400 MB/s write. Great for PS5 and AI workloads. Check via Samsung Magician."
+      }
+    }
   },
   {
     id: 10,
@@ -124,16 +166,17 @@ const PRODUCTS = [
     price: 35000,
     category: "Аксессуары",
     condition: "Новый, запечатан",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/ps5-dualsense-red.jpg",
     desc: "Беспроводной геймпад DualSense CFI-ZCT2W в цвете Techno Red.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Аксессуары", condition: "Новый, запечатан" },
+      en: {
+        category: "Accessories",
+        condition: "New, sealed",
+        desc: "DualSense CFI-ZCT2W wireless controller in Techno Red."
+      }
+    }
   },
   {
     id: 11,
@@ -141,33 +184,35 @@ const PRODUCTS = [
     price: 39000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/magic-keyboard-usbc.jpg",
     desc: "Беспроводная клавиатура Apple Magic Keyboard с USB-C, белая (US English).",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Периферия", condition: "Новая, запечатана" },
+      en: {
+        category: "Peripherals",
+        condition: "New, sealed",
+        desc: "Apple Magic Keyboard with USB-C, White (US English)."
+      }
+    }
   },
   {
     id: 12,
     title: "Apple Magic Trackpad 3 A3120 USB-C (White)",
     price: 55000,
     category: "Периферия",
-    condition: "Новый, запечатан",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    condition: "Новая, запечатана",
+    image: "images/magic-trackpad-3.jpg",
     desc: "Multi-Touch с Force Touch и USB-C для Mac, iPad и Apple Vision Pro.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Периферия", condition: "Новая, запечатана" },
+      en: {
+        category: "Peripherals",
+        condition: "New, sealed",
+        desc: "Multi-Touch with Force Touch and USB-C for Mac, iPad, and Apple Vision Pro."
+      }
+    }
   },
   {
     id: 13,
@@ -175,16 +220,17 @@ const PRODUCTS = [
     price: 415000,
     category: "Компьютеры",
     condition: "Новый, запечатан",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/mac-mini-m4-512.jpg",
     desc: "10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16 GB RAM, 512 GB SSD (быстрее базовой 256GB версии). 3x Thunderbolt 4. 1 год гарантии Apple с момента активации.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Компьютеры", condition: "Новый, запечатан" },
+      en: {
+        category: "Computers",
+        condition: "New, sealed",
+        desc: "10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16 GB RAM, 512 GB SSD. 3x Thunderbolt 4. 1-year Apple warranty from activation."
+      }
+    }
   },
   {
     id: 14,
@@ -192,16 +238,17 @@ const PRODUCTS = [
     price: 695000,
     category: "Компьютеры",
     condition: "Новый, запечатан",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/mac-mini-m4-pro.jpg",
     desc: "12-Core CPU (8P+4E), 16-Core GPU, 24 GB RAM (273 GB/s), 512 GB SSD, 3x Thunderbolt 5 (до 120 Gbps), Gigabit Ethernet, HDMI, 2x USB-C. 1 год гарантии Apple с активации.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Компьютеры", condition: "Новый, запечатан" },
+      en: {
+        category: "Computers",
+        condition: "New, sealed",
+        desc: "12-Core CPU (8P+4E), 16-Core GPU, 24 GB RAM (273 GB/s), 512 GB SSD, 3x Thunderbolt 5 (up to 120 Gbps), Gigabit Ethernet, HDMI, 2x USB-C. 1-year Apple warranty from activation."
+      }
+    }
   },
   {
     id: 15,
@@ -209,16 +256,17 @@ const PRODUCTS = [
     price: 49000,
     category: "Часы",
     condition: "Новые, в плёнке",
-    images: [
-      "images/daniel-1.jpg",
-      "images/daniel-2.jpg",
-      "images/daniel-3.jpg",
-      "images/daniel-4.jpg",
-      "images/daniel-5.jpg",
-      "images/daniel-6.jpg"
-    ],
+    image: "images/watch-dw.jpg",
     desc: "Мужские наручные часы Daniel Wellington, диаметр 40 мм.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Часы", condition: "Новые, в плёнке" },
+      en: {
+        category: "Watches",
+        condition: "New, sealed",
+        desc: "Men's Daniel Wellington watch, 40 mm case diameter."
+      }
+    }
   },
   {
     id: 16,
@@ -226,16 +274,17 @@ const PRODUCTS = [
     price: 65000,
     category: "Часы",
     condition: "Новые, в плёнке",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/watch-armani.jpg",
     desc: "Мужские кварцевые многофункциональные часы, корпус 42 мм, кожаный ремешок.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Часы", condition: "Новые, в плёнке" },
+      en: {
+        category: "Watches",
+        condition: "New, sealed",
+        desc: "Men's multifunction quartz watch, 42 mm case, leather strap."
+      }
+    }
   },
   {
     id: 17,
@@ -243,16 +292,17 @@ const PRODUCTS = [
     price: 99000,
     category: "Часы",
     condition: "Новые, в плёнке",
-    images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
-    ],
+    image: "images/watch-citizen.jpg",
     desc: "Мужские часы Citizen Corso с сапфировым стеклом. В коробке с документацией.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Часы", condition: "Новые, в плёнке" },
+      en: {
+        category: "Watches",
+        condition: "New, sealed",
+        desc: "Men's Citizen Corso watch with sapphire crystal. Boxed with papers."
+      }
+    }
   },
   {
     id: 18,
@@ -266,7 +316,16 @@ const PRODUCTS = [
       "images/kiabi-jacket-3.jpg"
     ],
     desc: "Прямой крой, воротник-стойка. Состав: верх, наполнитель и подкладка — 100% полиэстер.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: { category: "Одежда", condition: "Новая" },
+      en: {
+        title: "Kiabi Two-Tone Quilted Puffer Jacket",
+        category: "Clothing",
+        condition: "New",
+        desc: "Straight cut, stand collar. Shell, fill, and lining: 100% polyester."
+      }
+    }
   },
   {
     id: 19,
@@ -283,7 +342,18 @@ const PRODUCTS = [
       "images/fossil-6.jpg"
     ],
     desc: "Classic silver stainless steel design. Elegant black dial, quartz chronograph movement, 44mm case, 5 ATM water resistance, durable mineral crystal. Brand New, Factory Sealed.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: {
+        category: "Часы",
+        condition: "Новые, в плёнке",
+        desc: "Классический хронограф из нержавеющей стали, чёрный циферблат, корпус 44 мм, водозащита 5 ATM, минеральное стекло. Новый, запечатан."
+      },
+      en: {
+        category: "Watches",
+        condition: "New, sealed"
+      }
+    }
   },
   {
     id: 20,
@@ -296,6 +366,17 @@ const PRODUCTS = [
       "images/hamilton-2.jpg"
     ],
     desc: "Collection: Jazzmaster. Crystal: Sapphire, Dial color: Blue, Case material: Stainless steel, Caliber: F05.111, Movement: Quartz, Case size: 34mm, Thickness: 8.1mm, Lug width: 18mm. Brand New Sealed with 2 Year International Warranty Card.",
-    sold: false
+    sold: false,
+    i18n: {
+      ru: {
+        category: "Часы",
+        condition: "Новые, в плёнке",
+        desc: "Коллекция Jazzmaster, сапфировое стекло, синий циферблат, корпус из нержавеющей стали, калибр F05.111, кварц, 34 мм, толщина 8.1 мм, ушки 18 мм. Новый, с международной гарантией 2 года."
+      },
+      en: {
+        category: "Watches",
+        condition: "New, sealed"
+      }
+    }
   }
 ];
