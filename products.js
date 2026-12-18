@@ -7,26 +7,6 @@ const CURRENCY = "AMD";
 // Чтобы отметить товар проданным, поменяйте sold: false на sold: true
 const PRODUCTS = [
   {
-    id: 1,
-    title: "Письменный и офисный стол HOBEL EX-B50 METAL K105",
-    price: 16000,
-    category: "Мебель",
-    condition: "Новое / Отличное",
-    image: "images/desk-hobel.jpg",
-    desc: "Металл + минимум дизайна, выглядит просто и надежно. Размеры ШxГxВ (см): 120x51x78.",
-    sold: false
-  },
-  {
-    id: 2,
-    title: "Logitech MX Keys Mini Wireless Illuminated Keyboard (Graphite)",
-    price: 35000,
-    category: "Периферия",
-    condition: "Новая",
-    image: "images/mx-keys-mini.jpg",
-    desc: "Компактная беспроводная клавиатура с подсветкой, Bluetooth, USB-C, металлический корпус. Совместима с macOS, iOS, Windows, Linux, Android.",
-    sold: false
-  },
-  {
     id: 3,
     title: "Apple MacBook Pro M3 Pro 16.2\" 18GB/512GB (Silver)",
     price: 695000,
@@ -151,7 +131,7 @@ const PRODUCTS = [
     title: "Daniel Wellington Classic Multi-Eye Sterling Arctic 40 mm (DW00100710)",
     price: 49000,
     category: "Часы",
-    condition: "Новые, запечатаны",
+    condition: "Новые, в плёнке",
     image: "images/watch-dw.jpg",
     desc: "Мужские наручные часы Daniel Wellington, диаметр 40 мм.",
     sold: false
@@ -161,7 +141,7 @@ const PRODUCTS = [
     title: "Armani Exchange Quartz Multifunction 42 mm (Leather Strap)",
     price: 65000,
     category: "Часы",
-    condition: "Новые, запечатаны",
+    condition: "Новые, в плёнке",
     image: "images/watch-armani.jpg",
     desc: "Мужские кварцевые многофункциональные часы, корпус 42 мм, кожаный ремешок.",
     sold: false
@@ -171,7 +151,7 @@ const PRODUCTS = [
     title: "Citizen Corso Sapphire Crystal BM7251-53H",
     price: 99000,
     category: "Часы",
-    condition: "Новые, запечатаны",
+    condition: "Новые, в плёнке",
     image: "images/watch-citizen.jpg",
     desc: "Мужские часы Citizen Corso с сапфировым стеклом. В коробке с документацией.",
     sold: false
@@ -183,19 +163,19 @@ const PRODUCTS = [
     category: "Одежда",
     condition: "Новая",
     images: [
-      "images/mbp-m3-pro-16-1.jpg",
-      "images/mbp-m3-pro-16-2.jpg",
-      "images/mbp-m3-pro-16-3.jpg"
+      "images/kiabi-jacket-1.jpg",
+      "images/kiabi-jacket-2.jpg",
+      "images/kiabi-jacket-3.jpg"
     ],
     desc: "Прямой крой, воротник-стойка. Состав: верх, наполнитель и подкладка — 100% полиэстер.",
     sold: false
   },
-{
+  {
     id: 19,
     title: "Fossil Grant 44mm Chronograph – Stainless Steel",
     price: 55000,
     category: "Часы",
-    condition: "Новые, запечатаны",
+    condition: "Новые, в плёнке",
     images: [
       "images/fossil-1.jpg",
       "images/fossil-2.jpg",
@@ -212,15 +192,12 @@ const PRODUCTS = [
     title: "HAMILTON H32351145 Collection Jazzmaster Sapphire 34mm",
     price: 195000,
     category: "Часы",
-    condition: "Новые, запечатаны",
+    condition: "Новые, в плёнке",
     images: [
       "images/hamilton-1.jpg",
-      "images/hamilton-2.jpg",
-      "images/hamilton-3.jpg",
-      "images/hamilton-4.jpg",
-      "images/hamilton-5.jpg"
+      "images/hamilton-2.jpg"
     ],
     desc: "Collection: Jazzmaster. Crystal: Sapphire, Dial color: Blue, Case material: Stainless steel, Caliber: F05.111, Movement: Quartz, Case size: 34mm, Thickness: 8.1mm, Lug width: 18mm. Brand New Sealed with 2 Year International Warranty Card.",
     sold: false
-  },
+  }
 ];
