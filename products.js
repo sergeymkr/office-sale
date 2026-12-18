@@ -334,9 +334,11 @@ const PRODUCTS = [
     category: "Компьютеры",
     condition: "Новый, запечатан",
     images: [
-      "images/kiabi-jacket-1.jpeg",
-      "images/kiabi-jacket-2.jpeg",
-      "images/kiabi-jacket-3.jpeg"
+      "images/macminim4pro-24-512-1.jpeg",
+      "images/macminim4pro-24-512-2.jpeg",
+      "images/macminim4pro-24-512-3.jpeg",
+      "images/macminim4pro-24-512-4.jpeg",
+      "images/macminim4pro-24-512-5.jpeg"
     ],
     desc: "12-Core CPU (8P+4E), 16-Core GPU, 24 GB RAM (273 GB/s), 512 GB SSD, 3x Thunderbolt 5 (до 120 Gbps), Gigabit Ethernet, HDMI, 2x USB-C. 1 год гарантии Apple с активации.",
     sold: false,
