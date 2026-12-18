@@ -91,12 +91,12 @@ const PRODUCTS = [
     category: "Периферия",
     condition: "Новая, запечатана",
     images: [
-      "images/brio-1.jpg",
-      "images/brio-2.jpg",
-      "images/brio-3.jpg",
-      "images/brio-4.jpg",
-      "images/brio-5.jpg",
-      "images/brio-6.jpg"
+      "images/brio-1.jpeg",
+      "images/brio-2.jpeg",
+      "images/brio-3.jpeg",
+      "images/brio-4.jpeg",
+      "images/brio-5.jpeg",
+      "images/brio-6.jpeg"
     ],
     desc: "Ultra HD веб-камера с HDR, Windows Hello, 5x цифровой зум, двойные микрофоны с шумоподавлением, угол обзора 90°/78°/65°. Проверка S/N через Logi Capture.",
     sold: false,
@@ -116,9 +116,9 @@ const PRODUCTS = [
     category: "Периферия",
     condition: "Новая, запечатана",
     images: [
-      "images/combo-1.jpg",
-      "images/combo-2.jpg",
-      "images/combo-3.jpg"
+      "images/combo-1.jpeg",
+      "images/combo-2.jpeg",
+      "images/combo-3.jpeg"
     ],
     desc: "В комплекте: мышь Logitech MX Master 3S, клавиатура MX Keys S (полноразмерная), подставка для рук и ресивер Logi Bolt.",
     sold: false,
@@ -138,12 +138,12 @@ const PRODUCTS = [
     category: "Планшеты",
     condition: "Уточнить в ЛС",
     images: [
-      "images/ipad-1.jpg",
-      "images/ipad-2.jpg",
-      "images/ipad-3.jpg",
-      "images/ipad-4.jpg",
-      "images/ipad-5.jpg",
-      "images/ipad-6.jpg"
+      "images/ipad-1.jpeg",
+      "images/ipad-2.jpeg",
+      "images/ipad-3.jpeg",
+      "images/ipad-4.jpeg",
+      "images/ipad-5.jpeg",
+      "images/ipad-6.jpeg"
     ],
     desc: "Планшет Apple iPad 11\" (A16, 128GB) в комплекте с магнитным чехлом Apple Folio Magnetic Case. Цену уточняйте в Telegram.",
     sold: false,
@@ -216,7 +216,7 @@ const PRODUCTS = [
     price: 35000,
     category: "Аксессуары",
     condition: "Новый, запечатан",
-    image: "images/ps5-dualsense-red.jpg",
+    image: "images/ps5-dualsense-red.jpeg",
     desc: "Беспроводной геймпад DualSense CFI-ZCT2W в цвете Techno Red.",
     sold: false,
     i18n: {
@@ -252,7 +252,7 @@ const PRODUCTS = [
     price: 55000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    image: "images/magic-trackpad-3.jpg",
+    image: "images/magic-trackpad-3.jpeg",
     desc: "Multi-Touch с Force Touch и USB-C для Mac, iPad и Apple Vision Pro.",
     sold: false,
     i18n: {
@@ -270,7 +270,7 @@ const PRODUCTS = [
     price: 415000,
     category: "Компьютеры",
     condition: "Новый, запечатан",
-    image: "images/mac-mini-m4-512.jpg",
+    image: "images/mac-mini-m4-512.jpeg",
     desc: "10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16 GB RAM, 512 GB SSD (быстрее базовой 256GB версии). 3x Thunderbolt 4. 1 год гарантии Apple с момента активации.",
     sold: false,
     i18n: {
