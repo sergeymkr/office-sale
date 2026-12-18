@@ -495,5 +495,177 @@ const PRODUCTS = [
         condition: "New, sealed"
       }
     }
+  },
+  {
+    id: 21,
+    title: "Logitech MX Brio Ultra HD 4K Webcam",
+    price: 59000,
+    category: "Периферия",
+    condition: "Новая, запечатана",
+    images: [
+      "images/mx-brio-1.jpg",
+      "images/mx-brio-2.jpg"
+    ],
+    desc: "Веб-камера Ultra HD 4K для созвонов и стриминга, режим Show Mode. Совместима с Microsoft Teams, Zoom, Google Meet и Nintendo Switch 2. Новая, запечатана.",
+    sold: false,
+    i18n: {
+      ru: { category: "Периферия", condition: "Новая, запечатана" },
+      en: {
+        category: "Peripherals",
+        condition: "Brand new, sealed",
+        desc: "Ultra HD 4K webcam for collaboration and streaming with Show Mode. Works with Microsoft Teams, Zoom, Google Meet, and Nintendo Switch 2. Brand new, factory sealed."
+      }
+    }
+  },
+  {
+    id: 22,
+    title: "Samsung Galaxy Tab S11 Ultra 5G 14.6\" 12/256GB (SM-X930) + 4smarts Rugged Case",
+    price: 350000,
+    category: "Планшеты",
+    condition: "Open-box, идеальное состояние",
+    images: [
+      "images/tab-s11-ultra-1.jpg",
+      "images/tab-s11-ultra-2.jpg"
+    ],
+    desc: "Wi-Fi + Cellular (SIM + eSIM), экран 14.6\" AMOLED 120Hz, 12/256GB, аккумулятор 11600 mAh, двойная камера 13MP, S Pen в комплекте + защитный чехол 4smarts Rugged Case Grip. Open-box, не вскрывался и не ремонтировался.",
+    sold: false,
+    i18n: {
+      ru: { category: "Планшеты", condition: "Open-box, идеальное состояние" },
+      en: {
+        category: "Tablets",
+        condition: "Open-box",
+        desc: "Samsung Galaxy Tab S11 5G Ultra AI (Wi-Fi + Cellular, SIM + eSIM), 14.6\" 120Hz AMOLED, 12/256GB, 11600 mAh battery, 13MP dual camera, S Pen included + 4smarts Rugged Case Grip. Open-box condition, never serviced or repaired."
+      }
+    }
+  },
+  {
+    id: 23,
+    title: "Samsung Galaxy Z Fold 6 12/256GB (Silver Shadow, SIM + eSIM)",
+    price: 220000,
+    category: "Смартфоны",
+    condition: "Как новый (2 мес.)",
+    images: [
+      "images/z-fold-6-1.jpg",
+      "images/z-fold-6-2.jpg"
+    ],
+    desc: "7.6\" Dynamic AMOLED 2X (120Hz) + внешний 6.3\" (120Hz), Snapdragon 8 Gen 3, 12GB/256GB, One UI 9.0, Galaxy AI. Камеры: 50MP + 12MP + 10MP, фронтальные 10MP и 4MP. Батарея 4400 mAh, SIM + eSIM, 5G, Wi-Fi 6E, BT 5.3, NFC, Samsung DeX, Secure Folder, IP48, сканер сбоку. 2 месяца в использовании, состояние как новый.",
+    sold: false,
+    i18n: {
+      ru: { category: "Смартфоны", condition: "Как новый (2 мес.)" },
+      en: {
+        category: "Smartphones",
+        condition: "Like new (2 months old)",
+        desc: "7.6\" Dynamic AMOLED 2X foldable display (120Hz), 6.3\" cover display (120Hz), Snapdragon 8 Gen 3 for Galaxy, 12GB RAM, 256GB storage, One UI 9.0, Galaxy AI. Triple rear camera: 50MP + 12MP + 10MP, 10MP cover + 4MP under-display inner camera. 4400 mAh battery, SIM + eSIM, 5G, Wi-Fi 6E, Bluetooth 5.3, NFC, Samsung DeX, Secure Folder, side fingerprint sensor, IP48. 2-month-old phone, like new."
+      }
+    }
+  },
+  {
+    id: 24,
+    title: "Comfy York (Off White / Gray Mesh) Ergonomic Office Chair",
+    price: 59000,
+    category: "Мебель",
+    condition: "Новое",
+    images: [
+      "images/comfy-york-1.jpg",
+      "images/comfy-york-2.jpg"
+    ],
+    desc: "Эргономичное офисное кресло: сетка + ткань, цельная конструкция, высота 77 см. Максимальная нагрузка: 140 кг.",
+    sold: false,
+    i18n: {
+      ru: {
+        title: "Эргономичное кресло Comfy York (Off White / Gray Mesh)",
+        category: "Мебель",
+        condition: "Новое"
+      },
+      en: {
+        category: "Furniture",
+        condition: "New",
+        desc: "Ergonomic office chair in Off White / Gray Mesh. Mesh + fabric, one-piece design, 77 cm tall. Maximum supported weight: 140 kg."
+      }
+    }
+  },
+  {
+    id: 25,
+    title: "Anker 525 Charging Station, 7-in-1 USB-C Power Strip",
+    price: 15000,
+    category: "Аксессуары",
+    condition: "Новая, запечатана",
+    images: [
+      "images/anker-525-1.jpg",
+      "images/anker-525-2.jpg"
+    ],
+    desc: "Сетевой фильтр / зарядная станция 7-в-1 с кабелем 1.5 м (5ft): 3 розетки AC, 2 USB-A, 2 USB-C (Power Delivery). Подходит для MacBook Pro, iPhone, дома и офиса. Новая, запечатана.",
+    sold: false,
+    i18n: {
+      ru: { category: "Аксессуары", condition: "Новая, запечатана" },
+      en: {
+        category: "Accessories",
+        condition: "New, sealed",
+        desc: "7-in-1 USB-C charging station / power strip with 5ft extension cord: 3 AC outlets, 2 USB-A, 2 USB-C with Power Delivery. Great for MacBook Pro, iPhone, home, and office. Brand new, sealed."
+      }
+    }
+  },
+  {
+    id: 26,
+    title: "Dell 32\" 4K P3223QE USB-C Hub Monitor (IPS, 90W PD)",
+    price: 179000,
+    category: "Мониторы",
+    condition: "Новый",
+    images: [
+      "images/dell-p3223qe-1.jpg",
+      "images/dell-p3223qe-2.jpg"
+    ],
+    desc: "32\" 4K UHD (3840×2160), 60Hz, IPS, серия Dell P/Professional. Порты: HDMI (HDCP 2.2), DisplayPort 1.4 (HDCP 2.2), USB-C 3.2 Gen 1 upstream (PD до 90W), 4× USB 3.2 Gen 1 downstream, LAN (RJ45 Ethernet 1GbE).",
+    sold: false,
+    i18n: {
+      ru: { category: "Мониторы", condition: "Новый" },
+      en: {
+        category: "Monitors",
+        condition: "New",
+        desc: "32\" 4K UHD (3840×2160, 60Hz) IPS Dell P/Professional Series USB-C Hub Monitor. Ports: HDMI (HDCP 2.2), DisplayPort 1.4 (HDCP 2.2), USB-C 3.2 Gen 1 upstream (up to 90W PD), 4× USB 3.2 Gen 1 downstream, LAN (RJ45 1GbE)."
+      }
+    }
+  },
+  {
+    id: 27,
+    title: "Dell UltraSharp U2723QE 27\" 4K UHD Monitor (USB-C Hub, 90W PD)",
+    price: 179000,
+    category: "Мониторы",
+    condition: "Новый",
+    images: [
+      "images/dell-u2723qe-1.jpg",
+      "images/dell-u2723qe-2.jpg"
+    ],
+    desc: "27\" безрамочный 4K UHD (3840×2160), 5ms, IPS, Low Blue Light, Daisy Chain, полноценный док-хаб. Порты: HDMI (HDCP 2.2), DP 1.4, DP-out, USB-C 3.2 Gen 2 upstream (DP 1.4 Alt Mode, PD до 90W), USB-C 3.2 Gen 2 downstream (15W), 4× USB 3.2 Gen 2 downstream, USB BC 1.2, Audio line-out, LAN (RJ45 1GbE).",
+    sold: false,
+    i18n: {
+      ru: { category: "Мониторы", condition: "Новый" },
+      en: {
+        category: "Monitors",
+        condition: "New",
+        desc: "27\" frameless 4K UHD (2160p, 5ms) IPS UltraSharp Monitor with Low Blue Light, Full Dock, and Daisy Chain. Ports: HDMI (HDCP 2.2), DP 1.4, DP output, USB-C 3.2 Gen 2 upstream (DP 1.4 Alt Mode, up to 90W PD), USB-C 3.2 Gen 2 downstream (15W), 4× USB 3.2 Gen 2 downstream, USB-C/BC 1.2, Audio line-out, LAN (RJ45 1GbE)."
+      }
+    }
+  },
+  {
+    id: 28,
+    title: "MSI GeForce RTX 3060 Ventus 2X 12G OC",
+    price: 179000,
+    category: "Комплектующие",
+    condition: "Новая",
+    images: [
+      "images/rtx-3060-1.jpg",
+      "images/rtx-3060-2.jpg"
+    ],
+    desc: "Видеокарта MSI GeForce RTX 3060 Ventus 2X OC: 12GB GDDR6, шина 192-bit, память 15 Gbps. Новая.",
+    sold: false,
+    i18n: {
+      ru: { category: "Комплектующие", condition: "Новая" },
+      en: {
+        category: "Components",
+        condition: "Brand new",
+        desc: "NVIDIA GeForce RTX 3060 Ventus 2X 12G OC graphics card. 12GB GDDR6, 192-bit, 15 Gbps. Brand new."
+      }
+    }
   }
 ];
