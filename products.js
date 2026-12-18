@@ -503,8 +503,8 @@ const PRODUCTS = [
     category: "Периферия",
     condition: "Новая, запечатана",
     images: [
-      "images/mx-brio-1.jpg",
-      "images/mx-brio-2.jpg"
+      "images/mx-brio-1.jpeg",
+      "images/mx-brio-2.jpeg"
     ],
     desc: "Веб-камера Ultra HD 4K для созвонов и стриминга, режим Show Mode. Совместима с Microsoft Teams, Zoom, Google Meet и Nintendo Switch 2. Новая, запечатана.",
     sold: false,
@@ -524,8 +524,15 @@ const PRODUCTS = [
     category: "Планшеты",
     condition: "Open-box, идеальное состояние",
     images: [
-      "images/tab-s11-ultra-1.jpg",
-      "images/tab-s11-ultra-2.jpg"
+      "images/tab-s11-ultra-1.jpeg",
+      "images/tab-s11-ultra-2.jpeg",
+      "images/tab-s11-ultra-3.jpeg",
+      "images/tab-s11-ultra-4.jpeg",
+      "images/tab-s11-ultra-5.jpeg",
+      "images/tab-s11-ultra-6.jpeg",
+      "images/tab-s11-ultra-7.jpeg",
+      "images/tab-s11-ultra-8.jpeg",
+      "images/tab-s11-ultra-9.jpeg"
     ],
     desc: "Wi-Fi + Cellular (SIM + eSIM), экран 14.6\" AMOLED 120Hz, 12/256GB, аккумулятор 11600 mAh, двойная камера 13MP, S Pen в комплекте + защитный чехол 4smarts Rugged Case Grip. Open-box, не вскрывался и не ремонтировался.",
     sold: false,
@@ -545,15 +552,15 @@ const PRODUCTS = [
     category: "Смартфоны",
     condition: "Как новый (2 мес.)",
     images: [
-      "images/fold-1.jpg",
-      "images/fold-2.jpg",
-      "images/fold-3.jpg",
-      "images/fold-4.jpg",
-      "images/fold-5.jpg",
-      "images/fold-6.jpg",
-      "images/fold-7.jpg",
-      "images/fold-8.jpg",
-      "images/fold-9.jpg"
+      "images/fold-1.jpeg",
+      "images/fold-2.jpeg",
+      "images/fold-3.jpeg",
+      "images/fold-4.jpeg",
+      "images/fold-5.jpeg",
+      "images/fold-6.jpeg",
+      "images/fold-7.jpeg",
+      "images/fold-8.jpeg",
+      "images/fold-9.jpeg"
     ],
     desc: "7.6\" Dynamic AMOLED 2X (120Hz) + внешний 6.3\" (120Hz), Snapdragon 8 Gen 3, 12GB/256GB, One UI 9.0, Galaxy AI. Камеры: 50MP + 12MP + 10MP, фронтальные 10MP и 4MP. Батарея 4400 mAh, SIM + eSIM, 5G, Wi-Fi 6E, BT 5.3, NFC, Samsung DeX, Secure Folder, IP48, сканер сбоку. 2 месяца в использовании, состояние как новый.",
     sold: false,
@@ -573,11 +580,11 @@ const PRODUCTS = [
     category: "Мебель",
     condition: "Новое",
     images: [
-      "images/comfy-1.jpg",
-      "images/comfy-2.jpg",
-      "images/comfy-3.jpg",
-      "images/comfy-4.jpg",
-      "images/comfy-5.jpg"
+      "images/comfy-1.jpeg",
+      "images/comfy-2.jpeg",
+      "images/comfy-3.jpeg",
+      "images/comfy-4.jpeg",
+      "images/comfy-5.jpeg"
     ],
     desc: "Эргономичное офисное кресло: сетка + ткань, цельная конструкция, высота 77 см. Максимальная нагрузка: 140 кг.",
     sold: false,
@@ -601,8 +608,8 @@ const PRODUCTS = [
     category: "Аксессуары",
     condition: "Новая, запечатана",
     images: [
-      "images/anker-525-1.jpg",
-      "images/anker-525-2.jpg"
+      "images/anker-525-1.jpeg",
+      "images/anker-525-2.jpeg"
     ],
     desc: "Сетевой фильтр / зарядная станция 7-в-1 с кабелем 1.5 м (5ft): 3 розетки AC, 2 USB-A, 2 USB-C (Power Delivery). Подходит для MacBook Pro, iPhone, дома и офиса. Новая, запечатана.",
     sold: false,
@@ -622,15 +629,15 @@ const PRODUCTS = [
     category: "Мониторы",
     condition: "Новый",
     images: [
-      "images/dell-p3223qe-1.jpg",
-      "images/dell-p3223qe-2.jpg",
-      "images/dell-p3223qe-3.jpg",
-      "images/dell-p3223qe-4.jpg",
-      "images/dell-p3223qe-5.jpg",
-      "images/dell-p3223qe-6.jpg",
-      "images/dell-p3223qe-7.jpg",
-      "images/dell-p3223qe-8.jpg",
-      "images/dell-p3223qe-9.jpg"
+      "images/dell-p3223qe-1.jpeg",
+      "images/dell-p3223qe-2.jpeg",
+      "images/dell-p3223qe-3.jpeg",
+      "images/dell-p3223qe-4.jpeg",
+      "images/dell-p3223qe-5.jpeg",
+      "images/dell-p3223qe-6.jpeg",
+      "images/dell-p3223qe-7.jpeg",
+      "images/dell-p3223qe-8.jpeg",
+      "images/dell-p3223qe-9.jpeg"
     ],
     desc: "32\" 4K UHD (3840×2160), 60Hz, IPS, серия Dell P/Professional. Порты: HDMI (HDCP 2.2), DisplayPort 1.4 (HDCP 2.2), USB-C 3.2 Gen 1 upstream (PD до 90W), 4× USB 3.2 Gen 1 downstream, LAN (RJ45 Ethernet 1GbE).",
     sold: false,
@@ -650,12 +657,12 @@ const PRODUCTS = [
     category: "Мониторы",
     condition: "Новый",
     images: [
-      "images/dell-u2723qe-1.jpg",
-      "images/dell-u2723qe-2.jpg",
-      "images/dell-u2723qe-3.jpg",
-      "images/dell-u2723qe-4.jpg",
-      "images/dell-u2723qe-5.jpg",
-      "images/dell-u2723qe-6.jpg"
+      "images/dell-u2723qe-1.jpeg",
+      "images/dell-u2723qe-2.jpeg",
+      "images/dell-u2723qe-3.jpeg",
+      "images/dell-u2723qe-4.jpeg",
+      "images/dell-u2723qe-5.jpeg",
+      "images/dell-u2723qe-6.jpeg"
     ],
     desc: "27\" безрамочный 4K UHD (3840×2160), 5ms, IPS, Low Blue Light, Daisy Chain, полноценный док-хаб. Порты: HDMI (HDCP 2.2), DP 1.4, DP-out, USB-C 3.2 Gen 2 upstream (DP 1.4 Alt Mode, PD до 90W), USB-C 3.2 Gen 2 downstream (15W), 4× USB 3.2 Gen 2 downstream, USB BC 1.2, Audio line-out, LAN (RJ45 1GbE).",
     sold: false,
@@ -675,10 +682,10 @@ const PRODUCTS = [
     category: "Комплектующие",
     condition: "Новая",
     images: [
-      "images/rtx-3060-1.jpg",
-      "images/rtx-3060-2.jpg",
-      "images/rtx-3060-3.jpg",
-      "images/rtx-3060-4.jpg"
+      "images/rtx-3060-1.jpeg",
+      "images/rtx-3060-2.jpeg",
+      "images/rtx-3060-3.jpeg",
+      "images/rtx-3060-4.jpeg"
     ],
     desc: "Видеокарта MSI GeForce RTX 3060 Ventus 2X OC: 12GB GDDR6, шина 192-bit, память 15 Gbps. Новая.",
     sold: false,
