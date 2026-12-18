@@ -469,9 +469,9 @@
         <input type="number" id="minPrice" placeholder="Цена от" />
         <input type="number" id="maxPrice" placeholder="до" />
         <select id="sortSelect">
-          <option value="default" data-i18n="sortDefault">По умолчанию</option>
-          <option value="asc" data-i18n="sortAsc">Сначала дешевле</option>
-          <option value="desc" data-i18n="sortDesc">Сначала дороже</option>
+          <option value="default">По умолчанию</option>
+          <option value="asc">Сначала дешевле</option>
+          <option value="desc">Сначала дороже</option>
         </select>
       </div>
     </div>
@@ -539,63 +539,7 @@
   const currency = typeof CURRENCY !== "undefined" ? CURRENCY : "AMD";
   const items = typeof PRODUCTS !== "undefined" ? PRODUCTS : [];
   const defaultLang = typeof DEFAULT_LANG !== "undefined" ? DEFAULT_LANG : "ru";
-
-  const FALLBACK_I18N = {
-    ru: {
-      pageTitle: "Распродажа офиса — Каталог",
-      brandTitle: "Распродажа офиса",
-      brandSub: "Ереван · Самовывоз / Проверка на месте",
-      search: "Поиск по названию или описанию...",
-      minPrice: "Цена от",
-      maxPrice: "до",
-      sortDefault: "По умолчанию",
-      sortAsc: "Сначала дешевле",
-      sortDesc: "Сначала дороже",
-      catalogCrumb: "Каталог",
-      location: "📍 Ереван",
-      all: "Все",
-      sold: "Продано",
-      soldBtn: "Товар продан",
-      descTitle: "Описание",
-      share: "Поделиться:",
-      copied: "Скопировано",
-      similar: "Похожие товары",
-      more: "Подробнее →",
-      empty: "Ничего не найдено",
-      noPhoto: "Нет фото",
-      expandTitle: "На весь экран",
-      copyTitle: "Скопировать ссылку",
-      tgCta: (u) => `✈ Написать в Telegram (@${u})`,
-      tgMsg: (title, price) => `Здравствуйте! Интересует товар: ${title} (${price})`
-    },
-    en: {
-      pageTitle: "Office Clearance — Catalog",
-      brandTitle: "Office Clearance",
-      brandSub: "Yerevan · Pickup / On-site check",
-      search: "Search by title or description...",
-      minPrice: "Min price",
-      maxPrice: "Max price",
-      sortDefault: "Default",
-      sortAsc: "Price: low to high",
-      sortDesc: "Price: high to low",
-      catalogCrumb: "Catalog",
-      location: "📍 Yerevan",
-      all: "All",
-      sold: "Sold",
-      soldBtn: "Sold out",
-      descTitle: "Description",
-      share: "Share:",
-      copied: "Copied",
-      similar: "Similar listings",
-      more: "Details →",
-      empty: "Nothing found",
-      noPhoto: "No photo",
-      expandTitle: "Fullscreen",
-      copyTitle: "Copy link",
-      tgCta: (u) => `✈ Message on Telegram (@${u})`,
-      tgMsg: (title, price) => `Hi! I'm interested in: ${title} (${price})`
-    }
-  };
+  const externalI18n = typeof UI_I18N !== "undefined" ? UI_I18N : {};
 
   const SUPPORTED_LANGS = ["ru", "en"];
   const urlParams = new URLSearchParams(window.location.search);
@@ -605,8 +549,13 @@
     : (SUPPORTED_LANGS.includes(localStorage.getItem("lang")) ? localStorage.getItem("lang") : defaultLang);
 
   function t() {
-    const ext = typeof UI_I18N !== "undefined" ? UI_I18N[currentLang] : null;
-    return { ...FALLBACK_I18N.ru, ...FALLBACK_I18N[currentLang], ...(ext || {}) };
+    const base = externalI18n.ru || {};
+    const active = externalI18n[currentLang] || {};
+    return {
+      ...base,
+      ...active,
+      tgMsg: active.tgMsg || base.tgMsg || ((title, price) => `${title} (${price})`)
+    };
   }
 
   function getField(item, field) {
@@ -626,7 +575,7 @@
   }
 
   const makePlaceholder = () => {
-    const label = encodeURIComponent(t().noPhoto);
+    const label = encodeURIComponent(t().noPhoto || "No photo");
     return `data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e5e7eb%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%239ca3af%22 font-family=%22sans-serif%22 font-size=%2218%22>${label}</text></svg>`;
   };
 
@@ -740,7 +689,7 @@
 
     document.getElementById("detailTitle").textContent = title;
     document.getElementById("detailPrice").innerHTML = item.sold
-      ? ui.sold.toUpperCase()
+      ? String(ui.sold || "").toUpperCase()
       : `${formatNum(item.price)} <span class="curr">${escapeHtml(currency)}</span>`;
     document.getElementById("detailCondition").textContent = condition;
     document.getElementById("detailDesc").textContent = desc;
