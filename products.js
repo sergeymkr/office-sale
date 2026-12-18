@@ -72,7 +72,16 @@ const PRODUCTS = [
     price: 695000,
     category: "Компьютеры",
     condition: "Как новый (9 циклов)",
-    image: "images/mbp-m3-pro-16.jpg",
+    images: [
+      "images/m3pro-1.jpeg",
+      "images/m3pro-2.jpeg",
+      "images/m3pro-3.jpeg",
+      "images/m3pro-4.jpeg",
+      "images/m3pro-5.jpeg",
+      "images/m3pro-6.jpeg",
+      "images/m3pro-7.jpeg",
+      "images/m3pro-8.jpeg"
+    ],
     desc: "16.2\" Liquid Retina XDR (3456×2234, 120 Hz ProMotion, HDR), 12-Core CPU, 18-Core GPU, 18 GB RAM, 512 GB SSD. Батарея: 9 циклов, 100%. В комплекте документация, зарядка 140W и кабель MagSafe 3.",
     sold: false,
     i18n: {
