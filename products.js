@@ -253,7 +253,12 @@ const PRODUCTS = [
     price: 39000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    image: "images/magic-keyboard-usbc.jpg",
+    images: [
+      "images/magickeyboard-1.jpg",
+      "images/magickeyboard-2.jpg",
+      "images/magickeyboard-3.jpg",
+      "images/magickeyboard-4.jpg"
+    ],
     desc: "Беспроводная клавиатура Apple Magic Keyboard с USB-C, белая (US English).",
     sold: false,
     i18n: {
@@ -271,7 +276,11 @@ const PRODUCTS = [
     price: 55000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    image: "images/magic-trackpad-3.jpeg",
+    images: [
+      "images/kiabi-jacket-1.jpg",
+      "images/kiabi-jacket-2.jpg",
+      "images/kiabi-jacket-3.jpg"
+    ],
     desc: "Multi-Touch с Force Touch и USB-C для Mac, iPad и Apple Vision Pro.",
     sold: false,
     i18n: {
@@ -289,7 +298,11 @@ const PRODUCTS = [
     price: 415000,
     category: "Компьютеры",
     condition: "Новый, запечатан",
-    image: "images/mac-mini-m4-512.jpeg",
+    images: [
+      "images/kiabi-jacket-1.jpg",
+      "images/kiabi-jacket-2.jpg",
+      "images/kiabi-jacket-3.jpg"
+    ],
     desc: "10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16 GB RAM, 512 GB SSD (быстрее базовой 256GB версии). 3x Thunderbolt 4. 1 год гарантии Apple с момента активации.",
     sold: false,
     i18n: {
@@ -307,7 +320,11 @@ const PRODUCTS = [
     price: 695000,
     category: "Компьютеры",
     condition: "Новый, запечатан",
-    image: "images/mac-mini-m4-pro.jpg",
+    images: [
+      "images/kiabi-jacket-1.jpg",
+      "images/kiabi-jacket-2.jpg",
+      "images/kiabi-jacket-3.jpg"
+    ],
     desc: "12-Core CPU (8P+4E), 16-Core GPU, 24 GB RAM (273 GB/s), 512 GB SSD, 3x Thunderbolt 5 (до 120 Gbps), Gigabit Ethernet, HDMI, 2x USB-C. 1 год гарантии Apple с активации.",
     sold: false,
     i18n: {
@@ -343,7 +360,11 @@ const PRODUCTS = [
     price: 65000,
     category: "Часы",
     condition: "Новые, в плёнке",
-    image: "images/watch-armani.jpg",
+    images: [
+      "images/kiabi-jacket-1.jpg",
+      "images/kiabi-jacket-2.jpg",
+      "images/kiabi-jacket-3.jpg"
+    ],
     desc: "Мужские кварцевые многофункциональные часы, корпус 42 мм, кожаный ремешок.",
     sold: false,
     i18n: {
@@ -361,7 +382,11 @@ const PRODUCTS = [
     price: 99000,
     category: "Часы",
     condition: "Новые, в плёнке",
-    image: "images/watch-citizen.jpg",
+    images: [
+      "images/kiabi-jacket-1.jpg",
+      "images/kiabi-jacket-2.jpg",
+      "images/kiabi-jacket-3.jpg"
+    ],
     desc: "Мужские часы Citizen Corso с сапфировым стеклом. В коробке с документацией.",
     sold: false,
     i18n: {
