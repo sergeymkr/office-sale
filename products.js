@@ -495,7 +495,7 @@ const PRODUCTS = [
         condition: "New, sealed"
       }
     }
-  }
+  },
   {
     id: 21,
     title: "Logitech MX Brio Ultra HD 4K Webcam",
