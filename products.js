@@ -655,7 +655,9 @@ const PRODUCTS = [
     condition: "Новая",
     images: [
       "images/rtx-3060-1.jpg",
-      "images/rtx-3060-2.jpg"
+      "images/rtx-3060-2.jpg",
+      "images/rtx-3060-3.jpg",
+      "images/rtx-3060-4.jpg"
     ],
     desc: "Видеокарта MSI GeForce RTX 3060 Ventus 2X OC: 12GB GDDR6, шина 192-bit, память 15 Gbps. Новая.",
     sold: false,
