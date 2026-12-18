@@ -235,7 +235,13 @@ const PRODUCTS = [
     price: 35000,
     category: "Аксессуары",
     condition: "Новый, запечатан",
-    image: "images/ps5-dualsense-red.jpeg",
+    images: [
+      "images/dualsense-1.jpeg",
+      "images/dualsense-2.jpeg",
+      "images/dualsense-3.jpeg",
+      "images/dualsense-4.jpeg",
+      "images/dualsense-5.jpeg"
+    ],
     desc: "Беспроводной геймпад DualSense CFI-ZCT2W в цвете Techno Red.",
     sold: false,
     i18n: {
