@@ -141,7 +141,7 @@ const PRODUCTS = [
   {
     id: 6,
     title: "Apple iPad 11th Gen A16 11\" 128GB + Smart Folio",
-    price: 0,
+    price: 155000,
     category: "Планшеты",
     condition: "Уточнить в ЛС",
     images: [
