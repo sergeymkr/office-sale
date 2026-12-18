@@ -401,9 +401,8 @@ const PRODUCTS = [
     category: "Часы",
     condition: "Новые, в плёнке",
     images: [
-      "images/kiabi-jacket-1.jpeg",
-      "images/kiabi-jacket-2.jpeg",
-      "images/kiabi-jacket-3.jpeg"
+      "images/citizen-1.jpeg",
+      "images/citizen-2.jpeg"
     ],
     desc: "Мужские часы Citizen Corso с сапфировым стеклом. В коробке с документацией.",
     sold: false,
