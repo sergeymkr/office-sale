@@ -190,4 +190,22 @@ const PRODUCTS = [
     desc: "Прямой крой, воротник-стойка. Состав: верх, наполнитель и подкладка — 100% полиэстер.",
     sold: false
   }
+{
+    id: 19,
+    title: "Fossil Grant 44mm Chronograph – Stainless Steel",
+    price: 55000,
+    category: "Часы",
+    condition: "Новые, запечатаны",
+    images: [
+      "images/fossil-1.jpg",
+      "images/fossil-2.jpg",
+      "images/fossil-3.jpg",
+      "images/fossil-4.jpg",
+      "images/fossil-5.jpg",
+      "images/fossil-6.jpg"
+    ],
+    desc: "Classic silver stainless steel design. Elegant black dial, quartz chronograph movement, 44mm case, 5 ATM water resistance, durable mineral crystal. Brand New, Factory Sealed.",
+    sold: false
+  },
+  
 ];
