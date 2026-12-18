@@ -22,7 +22,14 @@ const PRODUCTS = [
     price: 39000,
     category: "Периферия",
     condition: "Новая, запечатана",
-    image: "images/logitech-brio-4k.jpg",
+    images: [
+      "images/brio-1.jpg",
+      "images/brio-2.jpg",
+      "images/brio-3.jpg",
+      "images/brio-4.jpg",
+      "images/brio-5.jpg",
+      "images/brio-6.jpg"
+    ],
     desc: "Ultra HD веб-камера с HDR, Windows Hello, 5x цифровой зум, двойные микрофоны с шумоподавлением, угол обзора 90°/78°/65°. Проверка S/N через Logi Capture.",
     sold: false
   },
