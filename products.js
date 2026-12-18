@@ -379,9 +379,9 @@ const PRODUCTS = [
     category: "Часы",
     condition: "Новые, в плёнке",
     images: [
-      "images/kiabi-jacket-1.jpeg",
-      "images/kiabi-jacket-2.jpeg",
-      "images/kiabi-jacket-3.jpeg"
+      "images/armani-1.jpeg",
+      "images/armani-2.jpeg",
+      "images/armani-3.jpeg"
     ],
     desc: "Мужские кварцевые многофункциональные часы, корпус 42 мм, кожаный ремешок.",
     sold: false,
