@@ -218,9 +218,10 @@ const PRODUCTS = [
     category: "Комплектующие",
     condition: "Новый, запечатан (US)",
     images: [
-      "images/kiabi-jacket-1.jpeg",
-      "images/kiabi-jacket-2.jpeg",
-      "images/kiabi-jacket-3.jpeg"
+      "images/9100-1.jpeg",
+      "images/9100-2.jpeg",
+      "images/9100-3.jpeg",
+      "images/9100-4.jpeg"
     ],
     desc: "PCIe 5.0x4 M.2 2280 (MZ-VAP1T0CW). Чтение до 14 800 MB/s, запись до 13 400 MB/s. Отлично подходит для PS5 и ИИ-задач. Проверка через Samsung Magician.",
     sold: false,
