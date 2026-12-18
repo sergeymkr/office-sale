@@ -310,9 +310,10 @@ const PRODUCTS = [
     category: "Компьютеры",
     condition: "Новый, запечатан",
     images: [
-      "images/kiabi-jacket-1.jpeg",
-      "images/kiabi-jacket-2.jpeg",
-      "images/kiabi-jacket-3.jpeg"
+      "images/macminim4-16-512-1.jpeg",
+      "images/macminim4-16-512-2.jpeg",
+      "images/macminim4-16-512-3.jpeg",
+      "images/macminim4-16-512-4.jpeg"
     ],
     desc: "10-Core CPU, 10-Core GPU, 16-Core Neural Engine, 16 GB RAM, 512 GB SSD (быстрее базовой 256GB версии). 3x Thunderbolt 4. 1 год гарантии Apple с момента активации.",
     sold: false,
