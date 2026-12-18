@@ -169,7 +169,10 @@ const PRODUCTS = [
     price: 19000,
     category: "Аксессуары",
     condition: "Новый, запечатан",
-    image: "images/apple-140w.jpg",
+    images: [
+      "images/140w-1.jpeg",
+      "images/140w-6.jpeg"
+    ],
     desc: "Оригинальное зарядное устройство Apple 140W USB-C для MacBook Pro / Pro Max.",
     sold: false,
     i18n: {
