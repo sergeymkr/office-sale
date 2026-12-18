@@ -69,6 +69,28 @@
       border-color: var(--accent);
     }
     #searchInput { width: 100%; }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #fff;
+    }
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -429,11 +451,15 @@
   <div class="container">
     <div class="top-bar">
       <div class="brand" id="brandHome">
-        <h1>Распродажа офиса</h1>
-        <div class="subtitle">Ереван · Самовывоз / Проверка на месте</div>
+        <h1 id="brandTitle">Распродажа офиса</h1>
+        <div class="subtitle" id="brandSub">Ереван · Самовывоз / Проверка на месте</div>
       </div>
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="Поиск по названию или описанию..." />
+      </div>
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="en">EN</button>
       </div>
     </div>
 
@@ -443,9 +469,9 @@
         <input type="number" id="minPrice" placeholder="Цена от" />
         <input type="number" id="maxPrice" placeholder="до" />
         <select id="sortSelect">
-          <option value="default">По умолчанию</option>
-          <option value="asc">Сначала дешевле</option>
-          <option value="desc">Сначала дороже</option>
+          <option value="default" data-i18n="sortDefault">По умолчанию</option>
+          <option value="asc" data-i18n="sortAsc">Сначала дешевле</option>
+          <option value="desc" data-i18n="sortDesc">Сначала дороже</option>
         </select>
       </div>
     </div>
@@ -471,7 +497,7 @@
     <h2 class="detail-title" id="detailTitle"></h2>
     <div class="detail-price" id="detailPrice"></div>
     <div class="detail-badges">
-      <span class="pill">📍 Ереван</span>
+      <span class="pill" id="detailLocation">📍 Ереван</span>
       <span id="detailCondition"></span>
     </div>
 
@@ -486,18 +512,18 @@
 
     <a class="cta-btn" id="detailTgBtn" target="_blank" rel="noopener">Написать в Telegram</a>
 
-    <div class="section-title">Описание</div>
+    <div class="section-title" id="descTitle">Описание</div>
     <div class="desc-card" id="detailDesc"></div>
 
     <div class="share-row">
-      <span>Поделиться:</span>
+      <span id="shareLabel">Поделиться:</span>
       <a class="share-btn tg" id="shareTg" target="_blank" rel="noopener" title="Telegram">✈</a>
       <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener" title="WhatsApp">✆</a>
       <button class="share-btn copy" id="shareCopy" title="Скопировать ссылку">⧉</button>
       <span id="copyHint" style="font-size:12px; color:var(--accent);"></span>
     </div>
 
-    <div class="section-title">Похожие товары</div>
+    <div class="section-title" id="similarTitle">Похожие товары</div>
     <div class="similar-grid" id="similarGrid"></div>
   </div>
 </main>
@@ -507,24 +533,114 @@
   <img id="lightboxImg" src="" alt="" />
 </div>
 
-<script src="products.js"></script>
+<script src="products.js?v=20261218"></script>
 <script>
   const tgUsername = typeof TELEGRAM_USERNAME !== "undefined" ? TELEGRAM_USERNAME : "sales_yvn";
   const currency = typeof CURRENCY !== "undefined" ? CURRENCY : "AMD";
   const items = typeof PRODUCTS !== "undefined" ? PRODUCTS : [];
+  const defaultLang = typeof DEFAULT_LANG !== "undefined" ? DEFAULT_LANG : "ru";
 
-  const placeholderImg = 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e5e7eb%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%239ca3af%22 font-family=%22sans-serif%22 font-size=%2218%22>Нет фото</text></svg>';
+  const FALLBACK_I18N = {
+    ru: {
+      pageTitle: "Распродажа офиса — Каталог",
+      brandTitle: "Распродажа офиса",
+      brandSub: "Ереван · Самовывоз / Проверка на месте",
+      search: "Поиск по названию или описанию...",
+      minPrice: "Цена от",
+      maxPrice: "до",
+      sortDefault: "По умолчанию",
+      sortAsc: "Сначала дешевле",
+      sortDesc: "Сначала дороже",
+      catalogCrumb: "Каталог",
+      location: "📍 Ереван",
+      all: "Все",
+      sold: "Продано",
+      soldBtn: "Товар продан",
+      descTitle: "Описание",
+      share: "Поделиться:",
+      copied: "Скопировано",
+      similar: "Похожие товары",
+      more: "Подробнее →",
+      empty: "Ничего не найдено",
+      noPhoto: "Нет фото",
+      expandTitle: "На весь экран",
+      copyTitle: "Скопировать ссылку",
+      tgCta: (u) => `✈ Написать в Telegram (@${u})`,
+      tgMsg: (title, price) => `Здравствуйте! Интересует товар: ${title} (${price})`
+    },
+    en: {
+      pageTitle: "Office Clearance — Catalog",
+      brandTitle: "Office Clearance",
+      brandSub: "Yerevan · Pickup / On-site check",
+      search: "Search by title or description...",
+      minPrice: "Min price",
+      maxPrice: "Max price",
+      sortDefault: "Default",
+      sortAsc: "Price: low to high",
+      sortDesc: "Price: high to low",
+      catalogCrumb: "Catalog",
+      location: "📍 Yerevan",
+      all: "All",
+      sold: "Sold",
+      soldBtn: "Sold out",
+      descTitle: "Description",
+      share: "Share:",
+      copied: "Copied",
+      similar: "Similar listings",
+      more: "Details →",
+      empty: "Nothing found",
+      noPhoto: "No photo",
+      expandTitle: "Fullscreen",
+      copyTitle: "Copy link",
+      tgCta: (u) => `✈ Message on Telegram (@${u})`,
+      tgMsg: (title, price) => `Hi! I'm interested in: ${title} (${price})`
+    }
+  };
+
+  const SUPPORTED_LANGS = ["ru", "en"];
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlLang = urlParams.get("lang");
+  let currentLang = SUPPORTED_LANGS.includes(urlLang)
+    ? urlLang
+    : (SUPPORTED_LANGS.includes(localStorage.getItem("lang")) ? localStorage.getItem("lang") : defaultLang);
+
+  function t() {
+    const ext = typeof UI_I18N !== "undefined" ? UI_I18N[currentLang] : null;
+    return { ...FALLBACK_I18N.ru, ...FALLBACK_I18N[currentLang], ...(ext || {}) };
+  }
+
+  function getField(item, field) {
+    if (typeof getProductField === "function") {
+      const val = getProductField(item, field, currentLang);
+      if (val) return val;
+    }
+    return (item.i18n && item.i18n[currentLang] && item.i18n[currentLang][field]) || item[field] || "";
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  const makePlaceholder = () => {
+    const label = encodeURIComponent(t().noPhoto);
+    return `data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e5e7eb%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%239ca3af%22 font-family=%22sans-serif%22 font-size=%2218%22>${label}</text></svg>`;
+  };
 
   const getImages = (item) => {
     if (Array.isArray(item.images) && item.images.length) return item.images;
     if (item.image) return [item.image];
-    return [placeholderImg];
+    return [makePlaceholder()];
   };
 
-  const formatNum = (n) => Number(n).toLocaleString("ru-RU");
+  const formatNum = (n) => Number(n).toLocaleString(currentLang === "en" ? "en-US" : "ru-RU");
   const formatPrice = (n) => formatNum(n) + " " + currency;
 
   let activeCategory = "Все";
+  let activeProductId = null;
   let currentImages = [];
   let currentImgIdx = 0;
 
@@ -538,41 +654,58 @@
   const maxPriceInput = document.getElementById("maxPrice");
   const sortSelect = document.getElementById("sortSelect");
 
-  // Категории
-  const categories = ["Все", ...new Set(items.map(p => p.category))];
-  categories.forEach(cat => {
-    const btn = document.createElement("button");
-    btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
-    btn.textContent = cat;
-    btn.onclick = () => {
-      activeCategory = cat;
-      updateCategoryButtons();
-      showCatalog();
-      render();
-    };
-    catContainer.appendChild(btn);
-  });
+  function renderCategories() {
+    const ui = t();
+    const rawCats = [...new Set(items.map(p => p.category).filter(Boolean))];
+    const categories = ["Все", ...rawCats];
+    catContainer.innerHTML = "";
 
-  function updateCategoryButtons() {
-    document.querySelectorAll(".cat-btn").forEach(b => {
-      b.classList.toggle("active", b.textContent === activeCategory);
+    categories.forEach(catKey => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-btn" + (catKey === activeCategory ? " active" : "");
+      if (catKey === "Все") {
+        btn.textContent = ui.all;
+      } else {
+        const sample = items.find(p => p.category === catKey);
+        btn.textContent = sample ? getField(sample, "category") : catKey;
+      }
+      btn.onclick = () => {
+        activeCategory = catKey;
+        renderCategories();
+        showCatalog();
+        render();
+      };
+      catContainer.appendChild(btn);
     });
   }
 
+  function buildUrl(paramsObj = {}) {
+    const next = new URL(window.location.href);
+    next.searchParams.set("lang", currentLang);
+    if ("id" in paramsObj) {
+      if (paramsObj.id) next.searchParams.set("id", String(paramsObj.id));
+      else next.searchParams.delete("id");
+    }
+    return next.toString();
+  }
+
   function showCatalog(pushUrl = true) {
+    activeProductId = null;
     detailView.classList.add("hidden");
     catalogView.classList.remove("hidden");
     filtersBar.classList.remove("hidden");
-    if (pushUrl && window.location.search) {
-      history.pushState({}, "", window.location.pathname);
+    if (pushUrl) {
+      history.replaceState({}, "", buildUrl({ id: null }));
     }
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function setGalleryIndex(idx) {
     currentImgIdx = (idx + currentImages.length) % currentImages.length;
+    const fallback = makePlaceholder();
     const main = document.getElementById("galleryMain");
-    main.onerror = () => { main.src = placeholderImg; };
+    main.onerror = () => { main.src = fallback; };
     main.src = currentImages[currentImgIdx];
     document.getElementById("galleryCounter").textContent = `${currentImgIdx + 1} / ${currentImages.length}`;
     document.querySelectorAll("#galleryThumbs img").forEach((img, i) => {
@@ -581,33 +714,40 @@
   }
 
   function openProduct(item, pushUrl = true) {
+    const ui = t();
+    activeProductId = item.id;
     catalogView.classList.add("hidden");
     filtersBar.classList.add("hidden");
     detailView.classList.remove("hidden");
 
     if (pushUrl) {
-      history.pushState({ id: item.id }, "", `?id=${encodeURIComponent(item.id)}`);
+      history.pushState({ id: item.id }, "", buildUrl({ id: item.id }));
     }
 
-    document.getElementById("crumbCat").textContent = item.category;
+    const title = getField(item, "title");
+    const category = getField(item, "category");
+    const condition = getField(item, "condition");
+    const desc = getField(item, "desc");
+
+    document.getElementById("crumbCat").textContent = category;
     document.getElementById("crumbCat").onclick = () => {
       activeCategory = item.category;
-      updateCategoryButtons();
+      renderCategories();
       showCatalog();
       render();
     };
-    document.getElementById("crumbTitle").textContent = item.title;
+    document.getElementById("crumbTitle").textContent = title;
 
-    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailTitle").textContent = title;
     document.getElementById("detailPrice").innerHTML = item.sold
-      ? "ПРОДАНО"
-      : `${formatNum(item.price)} <span class="curr">${currency}</span>`;
-    document.getElementById("detailCondition").textContent = item.condition || "";
-    document.getElementById("detailDesc").textContent = item.desc || "";
+      ? ui.sold.toUpperCase()
+      : `${formatNum(item.price)} <span class="curr">${escapeHtml(currency)}</span>`;
+    document.getElementById("detailCondition").textContent = condition;
+    document.getElementById("detailDesc").textContent = desc;
 
-    // Галерея
     currentImages = getImages(item);
     const hasMany = currentImages.length > 1;
+    const fallback = makePlaceholder();
     document.getElementById("galleryPrev").classList.toggle("hidden", !hasMany);
     document.getElementById("galleryNext").classList.toggle("hidden", !hasMany);
 
@@ -615,43 +755,41 @@
     thumbs.innerHTML = "";
     if (hasMany) {
       currentImages.forEach((src, i) => {
-        const t = document.createElement("img");
-        t.src = src;
-        t.onerror = () => { t.src = placeholderImg; };
-        t.onclick = () => setGalleryIndex(i);
-        thumbs.appendChild(t);
+        const img = document.createElement("img");
+        img.src = src;
+        img.loading = "lazy";
+        img.onerror = () => { img.src = fallback; };
+        img.onclick = () => setGalleryIndex(i);
+        thumbs.appendChild(img);
       });
     }
     setGalleryIndex(0);
 
-    // Кнопка Telegram
     const tgBtn = document.getElementById("detailTgBtn");
     if (item.sold) {
       tgBtn.className = "cta-btn sold-btn";
-      tgBtn.textContent = "Товар продан";
+      tgBtn.textContent = ui.soldBtn;
       tgBtn.removeAttribute("href");
     } else {
       tgBtn.className = "cta-btn";
-      tgBtn.textContent = `✈ Написать в Telegram (@${tgUsername})`;
-      const msg = encodeURIComponent(`Здравствуйте! Интересует товар: ${item.title} (${formatPrice(item.price)})`);
+      tgBtn.textContent = typeof ui.tgCta === "function" ? ui.tgCta(tgUsername) : `✈ @${tgUsername}`;
+      const msg = encodeURIComponent(ui.tgMsg(title, formatPrice(item.price)));
       tgBtn.href = `https://t.me/${tgUsername}?text=${msg}`;
     }
 
-    // Поделиться
-    const pageUrl = window.location.href;
-    document.getElementById("shareTg").href = `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(item.title)}`;
-    document.getElementById("shareWa").href = `https://wa.me/?text=${encodeURIComponent(item.title + " — " + pageUrl)}`;
+    const pageUrl = buildUrl({ id: item.id });
+    document.getElementById("shareTg").href = `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`;
+    document.getElementById("shareWa").href = `https://wa.me/?text=${encodeURIComponent(title + " — " + pageUrl)}`;
     document.getElementById("copyHint").textContent = "";
     document.getElementById("shareCopy").onclick = async () => {
       try {
         await navigator.clipboard.writeText(pageUrl);
-        document.getElementById("copyHint").textContent = "Скопировано";
+        document.getElementById("copyHint").textContent = ui.copied;
       } catch {
         document.getElementById("copyHint").textContent = pageUrl;
       }
     };
 
-    // Похожие товары
     const similarGrid = document.getElementById("similarGrid");
     similarGrid.innerHTML = "";
     let similar = items.filter(p => p.id !== item.id && p.category === item.category);
@@ -665,26 +803,36 @@
   }
 
   function createCard(item) {
+    const ui = t();
     const imgs = getImages(item);
+    const fallback = makePlaceholder();
+    const title = getField(item, "title");
+    const category = getField(item, "category");
+    const condition = getField(item, "condition");
+    const desc = getField(item, "desc");
+
     const card = document.createElement("div");
     card.className = "card" + (item.sold ? " sold" : "");
     card.onclick = () => openProduct(item);
     card.innerHTML = `
       <div class="img-wrap">
-        <img src="${imgs[0]}" alt="${item.title}" onerror="this.src='${placeholderImg}'" />
-        ${item.sold ? '<span class="badge sold">Продано</span>' : `<span class="badge">${item.condition}</span>`}
+        <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.src='${fallback}'" />
+        ${item.sold
+          ? `<span class="badge sold">${escapeHtml(ui.sold)}</span>`
+          : `<span class="badge">${escapeHtml(condition)}</span>`}
       </div>
       <div class="card-body">
-        <div class="price">${formatPrice(item.price)}</div>
-        <div class="title">${item.title}</div>
-        <div class="desc">${item.desc}</div>
-        <div class="meta"><span>${item.category}</span><span>Подробнее →</span></div>
+        <div class="price">${escapeHtml(formatPrice(item.price))}</div>
+        <div class="title">${escapeHtml(title)}</div>
+        <div class="desc">${escapeHtml(desc)}</div>
+        <div class="meta"><span>${escapeHtml(category)}</span><span>${escapeHtml(ui.more)}</span></div>
       </div>
     `;
     return card;
   }
 
   function render() {
+    const ui = t();
     const q = searchInput.value.trim().toLowerCase();
     const min = minPriceInput.value ? Number(minPriceInput.value) : null;
     const max = maxPriceInput.value ? Number(maxPriceInput.value) : null;
@@ -692,7 +840,10 @@
 
     let list = items.filter(p => {
       if (activeCategory !== "Все" && p.category !== activeCategory) return false;
-      if (q && !(p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))) return false;
+      if (q) {
+        const hay = `${p.title} ${p.desc} ${getField(p, "title")} ${getField(p, "desc")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       if (min !== null && p.price < min) return false;
       if (max !== null && p.price > max) return false;
       return true;
@@ -703,21 +854,78 @@
 
     grid.innerHTML = "";
     if (!list.length) {
-      grid.innerHTML = '<div class="empty">Ничего не найдено</div>';
+      grid.innerHTML = `<div class="empty">${escapeHtml(ui.empty)}</div>`;
       return;
     }
     list.forEach(item => grid.appendChild(createCard(item)));
   }
 
-  // Навигация и события
-  document.getElementById("brandHome").onclick = () => { activeCategory = "Все"; updateCategoryButtons(); showCatalog(); render(); };
+  function applyStaticTranslations() {
+    const ui = t();
+    document.title = ui.pageTitle;
+    document.getElementById("brandTitle").textContent = ui.brandTitle;
+    document.getElementById("brandSub").textContent = ui.brandSub;
+    searchInput.placeholder = ui.search;
+    minPriceInput.placeholder = ui.minPrice;
+    maxPriceInput.placeholder = ui.maxPrice;
+    document.getElementById("crumbHome").textContent = ui.catalogCrumb;
+    document.getElementById("detailLocation").textContent = ui.location;
+    document.getElementById("descTitle").textContent = ui.descTitle;
+    document.getElementById("shareLabel").textContent = ui.share;
+    document.getElementById("similarTitle").textContent = ui.similar;
+    document.getElementById("galleryExpand").title = ui.expandTitle;
+    document.getElementById("shareCopy").title = ui.copyTitle;
+
+    sortSelect.querySelector('option[value="default"]').textContent = ui.sortDefault;
+    sortSelect.querySelector('option[value="asc"]').textContent = ui.sortAsc;
+    sortSelect.querySelector('option[value="desc"]').textContent = ui.sortDesc;
+  }
+
+  function setLang(lang, updateUrl = true) {
+    currentLang = SUPPORTED_LANGS.includes(lang) ? lang : defaultLang;
+    localStorage.setItem("lang", currentLang);
+    document.documentElement.lang = currentLang;
+
+    document.querySelectorAll("#langSwitch button").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === currentLang);
+    });
+
+    if (updateUrl) {
+      history.replaceState(history.state, "", buildUrl({ id: activeProductId }));
+    }
+
+    applyStaticTranslations();
+    renderCategories();
+    render();
+
+    if (activeProductId !== null) {
+      const currentItem = items.find(p => p.id === activeProductId);
+      if (currentItem) openProduct(currentItem, false);
+    }
+  }
+
+  document.getElementById("langSwitch").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-lang]");
+    if (btn) setLang(btn.dataset.lang);
+  });
+
+  document.getElementById("brandHome").onclick = () => {
+    activeCategory = "Все";
+    renderCategories();
+    showCatalog();
+    render();
+  };
   document.getElementById("crumbHome").onclick = () => showCatalog();
   document.getElementById("galleryPrev").onclick = () => setGalleryIndex(currentImgIdx - 1);
   document.getElementById("galleryNext").onclick = () => setGalleryIndex(currentImgIdx + 1);
 
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightboxImg");
-  const openLightbox = () => { lightboxImg.src = currentImages[currentImgIdx]; lightbox.classList.add("open"); };
+  const openLightbox = () => {
+    lightboxImg.onerror = () => { lightboxImg.src = makePlaceholder(); };
+    lightboxImg.src = currentImages[currentImgIdx];
+    lightbox.classList.add("open");
+  };
   document.getElementById("galleryExpand").onclick = openLightbox;
   document.getElementById("galleryMain").onclick = openLightbox;
   document.getElementById("lightboxClose").onclick = () => lightbox.classList.remove("open");
@@ -730,15 +938,27 @@
   });
 
   window.addEventListener("popstate", () => {
-    const id = new URLSearchParams(window.location.search).get("id");
+    const params = new URLSearchParams(window.location.search);
+    const popLang = params.get("lang");
+    if (SUPPORTED_LANGS.includes(popLang) && popLang !== currentLang) {
+      currentLang = popLang;
+      localStorage.setItem("lang", currentLang);
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("#langSwitch button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+      applyStaticTranslations();
+      renderCategories();
+      render();
+    }
+    const id = params.get("id");
     const found = id ? items.find(p => String(p.id) === id) : null;
     if (found) openProduct(found, false);
     else showCatalog(false);
   });
 
-  // Инициализация (если открыли прямую ссылку ?id=...)
-  render();
-  const initialId = new URLSearchParams(window.location.search).get("id");
+  setLang(currentLang, false);
+  const initialId = urlParams.get("id");
   const initialItem = initialId ? items.find(p => String(p.id) === initialId) : null;
   if (initialItem) openProduct(initialItem, false);
 </script>
