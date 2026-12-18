@@ -573,8 +573,11 @@ const PRODUCTS = [
     category: "Мебель",
     condition: "Новое",
     images: [
-      "images/comfy-york-1.jpg",
-      "images/comfy-york-2.jpg"
+      "images/comfy-1.jpg",
+      "images/comfy-2.jpg",
+      "images/comfy-3.jpg",
+      "images/comfy-4.jpg",
+      "images/comfy-5.jpg"
     ],
     desc: "Эргономичное офисное кресло: сетка + ткань, цельная конструкция, высота 77 см. Максимальная нагрузка: 140 кг.",
     sold: false,
